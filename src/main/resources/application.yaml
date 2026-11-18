@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: fukabori
+  sql:
+    init:
+      mode: never
+
+logging:
+  charset:
+    console: UTF-8
