@@ -1,0 +1,29 @@
+DROP TABLE IF EXISTS theory;
+DROP TABLE IF EXISTS movie;
+DROP TABLE IF EXISTS comment;
+
+CREATE TABLE movie (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE theory (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    username VARCHAR(255) NOT NULL,
+    movie_id Integer REFERENCES movie (id),
+    content TEXT NOT NULL,
+    favorite_count INTEGER DEFAULT 0,
+    is_spoiler BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE comment (
+    id SERIAL PRIMARY KEY,
+    theory_id INTEGER REFERENCES theory (id) ON DELETE CASCADE,
+    username VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
