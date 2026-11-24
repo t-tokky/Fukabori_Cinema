@@ -19,7 +19,8 @@ class FukaboriApplicationTests {
 	@Test 
 	void repositoryから値を取得できる() {
 		System.out.println("テスト開始");
-		System.out.println(mRepo.findAll());
+		// TODO: DBに登録できていないので確認
+		System.out.println(mRepo.findById(1));
 	}
 
 }

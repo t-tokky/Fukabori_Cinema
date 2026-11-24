@@ -24,7 +24,7 @@ public class Theory {
 
     private String title;
     private String username;
-    private String movieId;
+    private Integer movieId;
     private String content;
     private Integer favoriteCount;
     private boolean isSpoiler;

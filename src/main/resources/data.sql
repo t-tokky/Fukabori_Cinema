@@ -13,7 +13,7 @@ VALUES (
     'theory user',
     1,
     'theory content',
-    '10',
+    10,
     TRUE
 );
 
