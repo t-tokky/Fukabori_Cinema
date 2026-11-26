@@ -5,9 +5,10 @@
 映画に対して考察を投稿するメソッド  
 `theories`にレコードを登録する
 
-`/api/theories` : POST  
+`/api/theories` : POST
 
 **Request**
+
 ```json
 {
     title: "考察タイトル",
@@ -26,13 +27,14 @@
 
 トップ画面に表示する、最新投稿5~10件ほどを取得する  
 ここではソートしない  
-`theories`から作成日時(idでもいいかも、降順)で取得する  
+`theories`から作成日時(idでもいいかも、降順)で取得する
 
-`/api/theories` : GET  
+`/api/theories` : GET
 
 **Request** : なし
 
 **Response** : この形式の配列(リスト)
+
 ```json
 {
     id: id,
@@ -51,13 +53,14 @@
 ### 考察全件取得
 
 映画ごとの考察を一覧検索する  
-`theories`からmovie_idをもとに取得する(作成日で降順)  
+`theories`からmovie_idをもとに取得する(作成日で降順)
 
-`/api/theories/{movie_id}` : GET  
+`/api/theories/{movie_id}` : GET
 
 **Request** : なし
 
 **Response** : この形式の配列(リスト)
+
 ```json
 {
     id: id,
@@ -76,13 +79,14 @@
 ### 考察一件取得
 
 考察一覧からさらに考察一件分を取得する  
-`theories`からidをもとに取得する  
+`theories`からidをもとに取得する
 
-`/api/theories/{id}` : GET  
+`/api/theories/{id}` : GET
 
 **Request** : なし
 
-**Response** 
+**Response**
+
 ```json
 {
     id: id,
@@ -101,17 +105,18 @@
 ### 作品(映画タイトル)一覧機能
 
 映画一覧を`movies`から取得する  
-並びを昇順で固定して返す  
+並びを昇順で固定して返す
 
-`/api/movies` : GET  
+`/api/movies` : GET
 
-**Request** : なし  
+**Request** : なし
 
 **Response**
+
 ```json
 {
-    id: "映画のid",
-    title: "映画タイトル",
+  "id": "映画のid",
+  "title": "映画タイトル"
 }
 ```
 
@@ -121,9 +126,9 @@
 
 考察一件に対して共感を示す値を増やす  
 SQLのインクリメント命令によって安全に更新できる  
-フロントでは連打されたときにまとめて送るような処理を追加する  
+フロントでは連打されたときにまとめて送るような処理を追加する
 
-`/api/theories/{id}/favorite` : GET  
+`/api/theories/{id}/favorite` : GET
 
 **Request** : なし
 
@@ -133,16 +138,17 @@ SQLのインクリメント命令によって安全に更新できる
 
 ### コメント投稿
 
-考察一件に対して、コメントを投稿できる  
+考察一件に対して、コメントを投稿できる
 
-`/api/theories/{id}/comments` : POST  
+`/api/theories/{id}/comments` : POST
 
 **Request**
+
 ```json
 {
-    theoryId: "考察id",
-    username: "コメント投稿者名",
-    content: "コメント本文"
+  "theoryId": "考察id",
+  "username": "コメント投稿者名",
+  "content": "コメント本文"
 }
 ```
 
@@ -152,20 +158,21 @@ SQLのインクリメント命令によって安全に更新できる
 
 ### コメント取得
 
-考察に紐づいたコメントを`comments`から昇順で取得する  
+考察に紐づいたコメントを`comments`から昇順で取得する
 
-`/api/theories/{id}/comments` : GET  
+`/api/theories/{id}/comments` : GET
 
 **Request** : なし
 
 **Response**
+
 ```json
 {
-    id: "コメントid",
-    theoryId: "考察id",
-    username: "コメント投稿者名",
-    content: "コメント本文",
-    createdAt: "投稿日時"
+  "id": "コメントid",
+  "theoryId": "考察id",
+  "username": "コメント投稿者名",
+  "content": "コメント本文",
+  "createdAt": "投稿日時"
 }
 ```
 
@@ -174,15 +181,15 @@ SQLのインクリメント命令によって安全に更新できる
 ## テンプレート
 
 **Request**
-```json
-{
 
-}
+```json
+{}
 ```
 
 **Response**
-```json
-{
 
-}
+```json
+{}
 ```
+
+# メモ
