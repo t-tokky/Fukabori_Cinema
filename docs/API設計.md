@@ -13,7 +13,7 @@
 {
     title: "考察タイトル",
     username: "投稿者名",
-    movieTitle: "映画タイトル",
+    movieId: "映画id",
     content: "考察本文",
     isSpoiler: true | false
 }
@@ -40,7 +40,7 @@
     id: id,
     title: "考察タイトル",
     username: "投稿者名",
-    movieTitle: "映画タイトル",
+    movieId: "映画id",
     content: "考察本文",
     favorite_count: "いいね数",
     isSpoiler: true | false,
@@ -66,7 +66,7 @@
     id: id,
     title: "考察タイトル",
     username: "投稿者名",
-    movieTitle: "映画タイトル",
+    movieId: "映画id",
     content: "考察本文",
     favorite_count: "いいね数",
     isSpoiler: true | false,
@@ -92,7 +92,7 @@
     id: id,
     title: "考察タイトル",
     username: "投稿者名",
-    movieTitle: "映画タイトル",
+    movieId: "映画id",
     content: "考察本文",
     favorite_count: "いいね数",
     isSpoiler: true | false,

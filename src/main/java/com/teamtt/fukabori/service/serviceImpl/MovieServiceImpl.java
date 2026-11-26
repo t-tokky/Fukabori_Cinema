@@ -22,12 +22,12 @@ public class MovieServiceImpl implements MovieService{
     // titleの青線は、javaが型を実行まで確認できないので出ている警告
     // とりあえずはこのまま進めて、今後解決策を考える
     @Override 
-    public MovieListResponse getMovies() {
-        List<Movie> movies = movieRepository.findAll(Sort.by(Sort.Direction.ASC, "title"));
-        List<MovieDTO> dtos = movies.stream()
-                .map(movie -> MovieDTO.convertToMovieDTO(movie))
+    public MovieListResponse getMovieList() {
+        List<Movie> movieList = movieRepository.findAll(Sort.by(Sort.Direction.ASC, "title"));
+        List<MovieDTO> dtoList = movieList.stream()
+                .map(movie -> MovieDTO.convert(movie))
                 .toList();
 
-        return new MovieListResponse(dtos);
+        return new MovieListResponse(dtoList);
     }
 }

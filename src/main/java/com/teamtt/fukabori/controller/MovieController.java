@@ -19,7 +19,7 @@ public class MovieController {
 
     @GetMapping
     public MovieListResponse getMovie() {
-        return movieService.getMovies();
+        return movieService.getMovieList();
     }
     
 }
