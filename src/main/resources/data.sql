@@ -53,9 +53,28 @@ VALUES (
     TRUE
 );
 
+INSERT INTO theory (
+    title, 
+    username, 
+    movie_id, 
+    content, 
+    favorite_count, 
+    is_spoiler
+)
+VALUES (
+    'theory title4',
+    'theory user4',
+    1,
+    'theory content4',
+    12,
+    FALSE
+);
+
 INSERT INTO comment (theory_id, username, content)
 VALUES (1, 'comment user', 'comment content');
 INSERT INTO comment (theory_id, username, content)
 VALUES (2, 'comment user2', 'comment content2');
 INSERT INTO comment (theory_id, username, content)
 VALUES (3, 'comment user3', 'comment content3');
+INSERT INTO comment (theory_id, username, content)
+VALUES (4, 'comment user4', 'comment content4');

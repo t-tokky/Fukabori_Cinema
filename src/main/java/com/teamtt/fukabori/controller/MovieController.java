@@ -18,8 +18,8 @@ public class MovieController {
     private final MovieService movieService;
 
     @GetMapping
-    public MovieListResponse getMovie() {
-        return movieService.getMovies();
+    public MovieListResponse getMovieList() {
+        return movieService.getMovieList();
     }
     
 }
