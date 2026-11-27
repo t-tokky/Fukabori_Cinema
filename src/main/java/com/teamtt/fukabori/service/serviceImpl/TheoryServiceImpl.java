@@ -6,8 +6,9 @@ import org.springframework.stereotype.Service;
 
 import com.teamtt.fukabori.entity.Theory;
 import com.teamtt.fukabori.repository.TheoryRepository;
-import com.teamtt.fukabori.repository.dto.TheoryDTO;
-import com.teamtt.fukabori.repository.dto.TheoryListResponse;
+import com.teamtt.fukabori.repository.dto.request.TheoryRequest;
+import com.teamtt.fukabori.repository.dto.response.TheoryResponse;
+import com.teamtt.fukabori.repository.dto.response.TheoryResponseList;
 import com.teamtt.fukabori.service.TheoryService;
 
 import lombok.RequiredArgsConstructor;
@@ -19,7 +20,7 @@ public class TheoryServiceImpl implements TheoryService {
     private final TheoryRepository theoryRepository;
 
     @Override 
-    public TheoryListResponse getTheoryList(Integer movieId) {
+    public TheoryResponseList getTheoryList(Integer movieId) {
         List<Theory> theoryList = null;
         // movieIdはパラメータで受け取り、ない可能性もあるので分岐させる
         // @Queryを使ってSQL自体を操作する方法もあるらしいが、今回は分岐が少ないのでこれでいい
@@ -29,18 +30,23 @@ public class TheoryServiceImpl implements TheoryService {
             theoryList = theoryRepository.findByMovieId(movieId);
         }
 
-        List<TheoryDTO> dtoList = theoryList.stream()
-                .map(theory -> TheoryDTO.convert(theory))
+        List<TheoryResponse> dtoList = theoryList.stream()
+                .map(theory -> TheoryResponse.from(theory))
                 .toList();
-        return new TheoryListResponse(dtoList);
+        return new TheoryResponseList(dtoList);
     }
 
     // 一件取得
     @Override 
-    public TheoryDTO getTheory(Integer id) {
+    public TheoryResponse getTheory(Integer id) {
         Theory theory = theoryRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException());  // 今後カスタム例外で処理
         
-        return TheoryDTO.convert(theory);
+        return TheoryResponse.from(theory);
+    }
+
+    @Override
+    public void createTheory(TheoryRequest request) {
+        
     }
 }
