@@ -10,5 +10,5 @@ public interface TheoryService {
 
     public TheoryResponse getTheory(Integer id);
 
-    public void createTheory(TheoryRequest request);
+    public TheoryResponse createTheory(TheoryRequest request);
 }

@@ -45,8 +45,9 @@ public class TheoryServiceImpl implements TheoryService {
         return TheoryResponse.from(theory);
     }
 
+    // requestをinsertして、成功すれば戻り値に登録した内容を返す
     @Override
-    public void createTheory(TheoryRequest request) {
-        
+    public TheoryResponse createTheory(TheoryRequest request) {
+        return TheoryResponse.from(theoryRepository.save(request.toEntity()));
     }
 }

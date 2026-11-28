@@ -11,11 +11,13 @@ public record TheoryRequest(
 ) {
     public Theory toEntity() {
         Theory theory = new Theory();
+
         theory.setTitle(this.title());
         theory.setUsername(this.username());
         theory.setMovieId(this.movieId());
         theory.setContent(this.content());
         theory.setSpoiler(this.isSpoiler());
+        
         return theory;
     }
 }

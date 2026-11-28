@@ -1,0 +1,12 @@
+### 考察を新規作成(POST)
+
+POST http://localhost:8080/api/theories
+Content-Type: application/json
+
+{
+    "title": "これは考察タイトル",
+    "username": "これは投稿者名",
+    "movieId": 1,
+    "content": "これは考察内容、本文",
+    "isSpoiler": true
+}
