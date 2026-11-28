@@ -1,10 +1,10 @@
-package com.teamtt.fukabori.repository.dto;
+package com.teamtt.fukabori.repository.dto.response;
 
 import java.time.LocalDateTime;
 
 import com.teamtt.fukabori.entity.Theory;
 
-public record TheoryDTO(
+public record TheoryResponse(
     Integer id,
     String title,
     String username,
@@ -14,8 +14,8 @@ public record TheoryDTO(
     boolean isSpoiler,
     LocalDateTime createdAt
 ) {
-    public static TheoryDTO convert(Theory theory) {
-        return new TheoryDTO(
+    public static TheoryResponse from(Theory theory) {
+        return new TheoryResponse(
             theory.getId(),
             theory.getTitle(),
             theory.getUsername(),

@@ -1,11 +1,14 @@
 package com.teamtt.fukabori.service;
 
-import com.teamtt.fukabori.repository.dto.TheoryDTO;
-import com.teamtt.fukabori.repository.dto.TheoryListResponse;
+import com.teamtt.fukabori.repository.dto.request.TheoryRequest;
+import com.teamtt.fukabori.repository.dto.response.TheoryResponse;
+import com.teamtt.fukabori.repository.dto.response.TheoryResponseList;
 
 public interface TheoryService {
 
-    public TheoryListResponse getTheoryList(Integer movieId);
+    public TheoryResponseList getTheoryList(Integer movieId);
 
-    public TheoryDTO getTheory(Integer id);
+    public TheoryResponse getTheory(Integer id);
+
+    public TheoryResponse createTheory(TheoryRequest request);
 }

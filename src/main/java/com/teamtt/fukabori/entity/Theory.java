@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -26,10 +27,19 @@ public class Theory {
     private String username;
     private Integer movieId;
     private String content;
-    private Integer favoriteCount;
+    // 初期値を設定(JPAではDEFAULT指定が効かないらしい)
+    private Integer favoriteCount = 0;
     private boolean isSpoiler;
     private LocalDateTime createdAt;
 
+    // insertのタイミングで処理を行うためのアノテーション
+    // 取得(select)時にもEntityが自動で作られているので、その時には処理しないようにする
+    @PrePersist 
+    public void PrePersist() {
+        if (this.createdAt == null) {
+            this.createdAt = LocalDateTime.now();
+        }
+    }
 }
 
 /**memo
