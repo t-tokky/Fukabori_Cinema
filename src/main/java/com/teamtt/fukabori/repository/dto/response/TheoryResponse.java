@@ -14,16 +14,16 @@ public record TheoryResponse(
     boolean isSpoiler,
     LocalDateTime createdAt
 ) {
-    public static TheoryResponse from(Theory theory) {
+    public static TheoryResponse from(Theory entity) {
         return new TheoryResponse(
-            theory.getId(),
-            theory.getTitle(),
-            theory.getUsername(),
-            theory.getMovieId(),
-            theory.getContent(),
-            theory.getFavoriteCount(),
-            theory.isSpoiler(),
-            theory.getCreatedAt()
+            entity.getId(),
+            entity.getTitle(),
+            entity.getUsername(),
+            entity.getMovieId(),
+            entity.getContent(),
+            entity.getFavoriteCount(),
+            entity.isSpoiler(),
+            entity.getCreatedAt()
         );
     }
 }

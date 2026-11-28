@@ -10,3 +10,14 @@ Content-Type: application/json
     "content": "これは考察内容、本文",
     "isSpoiler": true
 }
+
+### コメントを新規作成(POST)
+
+POST http://localhost:8080/api/theories/1/comments
+Content-Type: application/json
+
+{
+    "theoryId": 1,
+    "username": "コメント投稿者名",
+    "content": "考察に対するコメント"
+}
