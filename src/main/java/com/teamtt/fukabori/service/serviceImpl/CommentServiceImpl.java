@@ -3,6 +3,7 @@ package com.teamtt.fukabori.service.serviceImpl;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.teamtt.fukabori.entity.Comment;
 import com.teamtt.fukabori.repository.CommentRepository;
@@ -28,6 +29,7 @@ public class CommentServiceImpl implements CommentService{
         return new CommentResponseList(dtoList);
     }
 
+    @Transactional 
     @Override 
     public CommentResponse createComment(CommentRequest request) {
         return CommentResponse.form(commentRepository.save(request.toEntity()));

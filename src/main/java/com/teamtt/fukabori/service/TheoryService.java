@@ -11,4 +11,8 @@ public interface TheoryService {
     public TheoryResponse getTheory(Integer id);
 
     public TheoryResponse createTheory(TheoryRequest request);
+
+    public int incrementFavorite(Integer id);
+
+    public int decrementFavorite(Integer id);
 }

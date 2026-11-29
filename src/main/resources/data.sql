@@ -15,7 +15,7 @@ VALUES (
     'theory user1',
     1,
     'theory content1',
-    10,
+    1,
     TRUE
 );
 
