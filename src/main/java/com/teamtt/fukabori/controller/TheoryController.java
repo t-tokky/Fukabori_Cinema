@@ -1,6 +1,7 @@
 package com.teamtt.fukabori.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -44,4 +45,15 @@ public class TheoryController {
         return theoryService.createTheory(request);
     }
     
+    // HttpStatusは200にしてフロントに更新後のデータを返すようにした(クリックと同時に値を表示内容を更新するため)
+    @PostMapping ("/{id}/favorite")
+    public int incrementFavorite(@PathVariable Integer id) {
+        return theoryService.incrementFavorite(id);
+    }
+    
+    // deleteも本来は204で値を返さないが、今回の目的はfavoの更新なので200で返す
+    @DeleteMapping ("/{id}/favorite")
+    public int decrementFavorite(@PathVariable Integer id) {
+        return theoryService.decrementFavorite(id);
+    }
 }

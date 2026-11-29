@@ -4,10 +4,10 @@ POST http://localhost:8080/api/theories
 Content-Type: application/json
 
 {
-    "title": "これは考察タイトル",
-    "username": "これは投稿者名",
+    "title": "新規作成 考察タイトル",
+    "username": "新規作成 投稿者名",
     "movieId": 1,
-    "content": "これは考察内容、本文",
+    "content": "新規作成 考察内容、本文",
     "isSpoiler": true
 }
 
@@ -18,6 +18,14 @@ Content-Type: application/json
 
 {
     "theoryId": 1,
-    "username": "コメント投稿者名",
-    "content": "考察に対するコメント"
+    "username": "新規作成 コメント投稿者名",
+    "content": "新規作成 考察に対するコメント"
 }
+
+### いいねぇを送る(POST)
+
+POST http://localhost:8080/api/theories/1/favorite
+
+### いいねぇを取り消す(DELETE)
+
+DELETE http://localhost:8080/api/theories/1/favorite

@@ -3,6 +3,7 @@ package com.teamtt.fukabori.service.serviceImpl;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.teamtt.fukabori.entity.Theory;
 import com.teamtt.fukabori.repository.TheoryRepository;
@@ -40,14 +41,47 @@ public class TheoryServiceImpl implements TheoryService {
     @Override 
     public TheoryResponse getTheory(Integer id) {
         Theory theory = theoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException());  // 今後カスタム例外で処理
+                .orElseThrow(() -> new RuntimeException());  // TODO: 今後カスタム例外で処理
         
         return TheoryResponse.from(theory);
     }
 
     // requestをinsertして、成功すれば戻り値に登録した内容を返す
+    @Transactional 
     @Override
     public TheoryResponse createTheory(TheoryRequest request) {
         return TheoryResponse.from(theoryRepository.save(request.toEntity()));
     }
-}
+
+    // いいねぇ数の増減処理
+    // Serviceから返すときは後の工程(controller, フロント)がチェックしなくていいようにnullチェックを入れて間違いない状態で返す
+    @Transactional 
+    @Override
+    public int incrementFavorite(Integer id) {
+        // favoの追加処理
+        int updated = theoryRepository.incrementFavorite(id);
+        if (updated == 0) {  // 更新したレコードが0件なら例外を返す
+            // TODO[例外処理]: カスタム例外に差し替える
+            throw new IllegalArgumentException();
+        }
+
+        // 更新されたfavo数を返す(画面表示用)
+        return theoryRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException())
+                .getFavoriteCount();
+    }
+
+    @Transactional 
+    @Override 
+    public int decrementFavorite(Integer id) {
+        int updated = theoryRepository.decrementFavorite(id);
+        if (updated == 0) {
+            // TODO[例外処理]: カスタム例外に差し替える
+            throw new IllegalArgumentException();
+        }
+
+        return theoryRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException())
+                .getFavoriteCount();
+    }
+}    
