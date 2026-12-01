@@ -19,6 +19,6 @@ export async function getMovieList() {
   if (!response.ok) {
     throw new Error(`${response.status}: ${response.statusText}`);
   }
-  console.log(await response.json());
+
   return await response.json();
 }
