@@ -1,32 +1,54 @@
 // @ts-check
 
+import { getMovieList } from "./api.js";
+
 /** @typedef {import("./types.js").MovieResponse} MovieResponse */
 /** @typedef {import("./types.js").MovieResponseList} MovieResponseList */
 
-const movieListElm = document.getElementById("movie-list");
-// ここで型指定 + nullチェックを入れないとtemplate.contentがはじかれる(ts-checkの影響)
-const template = /** @type {HTMLTemplateElement | null} */ (document.getElementById("movie-item-template"));
+const movieListElm = /** @type {HTMLElement} */ (document.getElementById("movie-list"));
+const template = /** @type {HTMLTemplateElement} */ (document.getElementById("movie-item-template"));
 
-// 引数と戻り値の型を指定する
 /**
- * 映画一つのカードを作成
+ * 映画一つのアイテムを作成
  * @param {MovieResponse} movie
  * @returns {DocumentFragment}
  */
 function createMovieItem(movie) {
-  // nullチェックを入れておかないと後ろでプロパティにアクセスするときにはじかれる(ts-check)
-  if (!template) {
-    throw new Error();
-  }
-
   // 型を明示的に指定しないとcontentプロパティなどにアクセスできない(何が使いたいのか把握しておく必要)
   const clone = /** @type {DocumentFragment} */ (template.content.cloneNode(true));
-  const linkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".movie-link")); // CSSセレクタ(CSS指定子？)
+  const linkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".movie-link")); 
 
-  if (linkElm) {
-    linkElm.textContent = movie.title;
-    linkElm.href = `/theory-list.html?movieId=${movie.id}`;
-  }
+  linkElm.textContent = movie.title;
+  linkElm.href = `/theory-list.html?movieId=${movie.id}`;
 
   return clone;
 }
+
+/**
+ * 映画アイテムを並べていく
+ * @param {MovieResponseList} movieList
+ * @returns {void}
+ */
+function renderMovieList(movieList) { 
+  // movieListElmに直接appendしていくと何度も表示側で更新が入るので、fragmentというjs側のみで使うオブジェクトにhtmlを追加していく
+  const fragment = document.createDocumentFragment();
+
+  movieList.movieList.forEach((movie) => {
+    const item = createMovieItem(movie);
+    fragment.appendChild(item);
+  });
+
+  // Elmの中のhtml構造を全てfraqmentに書き換える(初期化 + 更新)
+  movieListElm.replaceChildren(fragment);
+}
+
+async function init() {
+  try {
+    const response = await getMovieList();
+    renderMovieList(response);
+  } catch (error) {
+    console.error("映画一覧取得に失敗", error)
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
