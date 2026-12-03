@@ -22,3 +22,16 @@ export async function getMovieList() {
 
   return await response.json();
 }
+
+/**
+ * @param {number} movieId
+ * @returns {Promise<TheoryResponseList>}
+ */
+export async function getTheoryList(movieId) {
+  const response = await fetch(`/api/theory?movieId=${movieId}`);
+  if (!response.ok) {
+    throw new Error(`${response.status}: ${response.statusText}`);
+  }
+
+  return await response.json();
+}

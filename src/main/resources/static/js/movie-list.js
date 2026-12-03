@@ -16,7 +16,7 @@ const template = /** @type {HTMLTemplateElement} */ (document.getElementById("mo
 function createMovieItem(movie) {
   // 型を明示的に指定しないとcontentプロパティなどにアクセスできない(何が使いたいのか把握しておく必要)
   const clone = /** @type {DocumentFragment} */ (template.content.cloneNode(true));
-  const linkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".movie-link")); 
+  const linkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".theory-list-link")); 
 
   linkElm.textContent = movie.title;
   linkElm.href = `/theory-list.html?movieId=${movie.id}`;
