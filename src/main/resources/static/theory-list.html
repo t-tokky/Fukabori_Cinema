@@ -1,44 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>考察一覧</title>
-</head>
-<body>
-  <!-- 共通ヘッダー枠 -->
-  <header id="site-header"></header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>考察一覧</title>
+  </head>
+  <body>
+    <!-- 共通ヘッダー枠 -->
+    <header id="site-header"></header>
 
-  <!-- ページ固有コンテンツ -->
-  <main>
-    <!-- タイトル名を動的に変更する -->
-    <h2 id="movieTitle-theory"></h2>
-    <ul id="theory-list"></ul>
+    <!-- ページ固有コンテンツ -->
+    <main>
+      <!-- タイトル名を動的に変更する -->
+      <h2 id="movieTitle-theory"></h2>
+      <ul id="theory-list"></ul>
 
-    <template id="theory-item-template">
-      <li>
-        <article class="theory-item">
-          <!-- theory-listは最新の考察のように、映画タイトルを絞らずに表示する可能性があるため、リンクを作成？ -->
-          <a class="movie-link" href=""></a>
-          <time class="created-at" datetime=""></time>
-          <h3 class="theory-title">
-            <a class="theory-link" href=""></a>
-          </h3>
-          <p class="theory-excerpt"></p>
-          <span class="username"></span>
-          <span class="favorite-count"></span>
-          <!-- この部分がAPIとして用意できていないので、先にAPIの修正が必要 -->
-          <span class="comment-count"></span>
+      <template id="theory-item-template">
+        <li>
+          <article class="theory-item">
+            <!-- theory-listは最新の考察のように、映画タイトルを絞らずに表示する可能性があるため、リンクを作成？ -->
+            <a class="movie-link" href=""></a>
+            <time class="created-at" datetime=""></time>
+            <h3 class="theory-title">
+              <a class="theory-link" href=""></a>
+            </h3>
+            <p class="theory-excerpt"></p>
+            <span class="username"></span>
+            <span class="favorite-count"></span>
+            <span class="comment-count"></span>
+          </article>
+        </li>
+      </template>
+    </main>
 
-        </article>
-      </li>
-    </template>
-  </main>
+    <!-- 共通ヘッダー枠 -->
+    <footer id="site-footer"></footer>
 
-  <!-- 共通ヘッダー枠 -->
-  <footer id="site-footer"></footer>
-
-  <!-- ページに対応するjs -->
-  <script type="module" src="/js/..."></script>
-</body>
+    <!-- ページに対応するjs -->
+    <script type="module" src="/js/theory-list.js"></script>
+  </body>
 </html>
