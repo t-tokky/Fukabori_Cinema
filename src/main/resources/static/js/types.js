@@ -27,6 +27,7 @@
  * @property {number} movieId
  * @property {string} content
  * @property {number} favoriteCount
+ * @property {number} commentCount
  * @property {boolean} isSpoiler
  * @property {Date} createdAt
  */

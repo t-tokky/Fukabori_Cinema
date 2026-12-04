@@ -75,6 +75,6 @@ VALUES (1, 'comment user', 'comment content');
 INSERT INTO comment (theory_id, username, content)
 VALUES (2, 'comment user2', 'comment content2');
 INSERT INTO comment (theory_id, username, content)
-VALUES (3, 'comment user3', 'comment content3');
-INSERT INTO comment (theory_id, username, content)
 VALUES (4, 'comment user4', 'comment content4');
+INSERT INTO comment (theory_id, username, content)
+VALUES (1, 'comment user5', 'comment content5');
