@@ -3,7 +3,7 @@
 /** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
 /** @typedef {import("./types.js").TheoryResponseList} TheoryResponseList */
 
-const movieTitleElm = document.getElementById("movieTitle-theory");
+const movieTitleElm = document.getElementById("page-title");
 const theoryListElm = /** @type {HTMLElement} */ (document.getElementById("theory-list"));
 const template = /** @type {HTMLTemplateElement} */ (document.getElementById("theory-item-template"));
 

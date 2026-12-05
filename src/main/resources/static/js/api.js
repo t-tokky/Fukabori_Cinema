@@ -24,11 +24,13 @@ export async function getMovieList() {
 }
 
 /**
- * @param {number} movieId
+ * @param {number | null} [movieId]
  * @returns {Promise<TheoryResponseList>}
  */
 export async function getTheoryList(movieId) {
-  const response = await fetch(`/api/theory?movieId=${movieId}`);
+  // != nullでnullとundefindならクエリを作らない(theory-listから引数が入力されない可能性があるため)
+  const query = (movieId != null) ? `?movieId=${encodeURIComponent(movieId)}` : ""; 
+  const response = await fetch(`/api/theories${query}`);
   if (!response.ok) {
     throw new Error(`${response.status}: ${response.statusText}`);
   }
