@@ -2,6 +2,7 @@ package com.teamtt.fukabori.repository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.NativeQuery;
@@ -12,7 +13,7 @@ import com.teamtt.fukabori.entity.Theory;
 
 public interface TheoryRepository extends JpaRepository<Theory, Integer> {
     
-    List<Theory> findByMovieId(Integer movieId);
+    List<Theory> findByMovieId(Integer movieId, Sort sort);
 
     // 戻り値は更新したレコードの数となる(今回は1件更新なので、0 or 1)
     @Modifying(clearAutomatically = true)
