@@ -30,7 +30,7 @@
  * @property {number} favoriteCount
  * @property {number} commentCount
  * @property {boolean} isSpoiler
- * @property {Date} createdAt
+ * @property {string} createdAt
  */
 
 /**
@@ -59,7 +59,7 @@
  * @property {number} theoryId
  * @property {string} username
  * @property {string} content
- * @property {Date} createdAt
+ * @property {string} createdAt
  */
 
 /**

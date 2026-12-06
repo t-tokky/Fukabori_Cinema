@@ -24,7 +24,7 @@ export async function getMovieList() {
 }
 
 /**
- * @param {number | null} [movieId]
+ * @param {number | string | null} [movieId]
  * @returns {Promise<TheoryResponseList>}
  */
 export async function getTheoryList(movieId) {
