@@ -5,15 +5,13 @@ import { getMovieList } from "./api.js";
 /** @typedef {import("./types.js").MovieResponse} MovieResponse */
 /** @typedef {import("./types.js").MovieResponseList} MovieResponseList */
 
-const movieListElm = /** @type {HTMLElement} */ (document.getElementById("movie-list"));
-const template = /** @type {HTMLTemplateElement} */ (document.getElementById("movie-item-template"));
-
 /**
  * 映画一つのアイテムを作成
  * @param {MovieResponse} movie
  * @returns {DocumentFragment}
  */
 function createMovieItem(movie) {
+  const template = /** @type {HTMLTemplateElement} */ (document.getElementById("movie-item-template"));
   // 型を明示的に指定しないとcontentプロパティなどにアクセスできない(何が使いたいのか把握しておく必要)
   const clone = /** @type {DocumentFragment} */ (template.content.cloneNode(true));
   const linkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".theory-list-link")); 
@@ -30,6 +28,7 @@ function createMovieItem(movie) {
  * @returns {void}
  */
 function renderMovieList(movieList) { 
+  const movieListElm = /** @type {HTMLElement} */ (document.getElementById("movie-list"));
   // movieListElmに直接appendしていくと何度も表示側で更新が入るので、fragmentというjs側のみで使うオブジェクトにhtmlを追加していく
   const fragment = document.createDocumentFragment();
 
