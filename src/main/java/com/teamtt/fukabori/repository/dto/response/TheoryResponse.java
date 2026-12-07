@@ -9,19 +9,23 @@ public record TheoryResponse(
     String title,
     String username,
     Integer movieId,
+    String movieTitle,
     String content,
     Integer favoriteCount,
+    Long commentCount,
     boolean isSpoiler,
     LocalDateTime createdAt
 ) {
-    public static TheoryResponse from(Theory entity) {
+    public static TheoryResponse from(Theory entity, String movieTitle, Long commentCount) {
         return new TheoryResponse(
             entity.getId(),
             entity.getTitle(),
             entity.getUsername(),
             entity.getMovieId(),
+            movieTitle,
             entity.getContent(),
             entity.getFavoriteCount(),
+            commentCount,
             entity.isSpoiler(),
             entity.getCreatedAt()
         );

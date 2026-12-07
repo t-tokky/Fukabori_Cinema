@@ -25,16 +25,19 @@
  * @property {string} title
  * @property {string} username
  * @property {number} movieId
+ * @property {string} movieTitle
  * @property {string} content
  * @property {number} favoriteCount
+ * @property {number} commentCount
  * @property {boolean} isSpoiler
- * @property {Date} createdAt
+ * @property {string} createdAt
  */
 
 /**
  * 考察リストのResponse
  * @typedef {object} TheoryResponseList
  * @property {TheoryResponse[]} theoryList
+ * @property {string} movieTitle
  */
 
 /**
@@ -56,7 +59,7 @@
  * @property {number} theoryId
  * @property {string} username
  * @property {string} content
- * @property {Date} createdAt
+ * @property {string} createdAt
  */
 
 /**
@@ -77,4 +80,5 @@
 // #endregion
 
 // モジュールとして認識させるための記述
-export {};
+export { };
+

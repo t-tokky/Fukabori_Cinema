@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>考察一覧</title>
+  </head>
+  <body>
+    <!-- 共通ヘッダー枠 -->
+    <header id="site-header"></header>
+
+    <!-- ページ固有コンテンツ -->
+    <main>
+      <!-- タイトル名を動的に変更する -->
+      <h2 id="page-title"></h2>
+      <p id="overview">映画の考察や疑問・気になるテーマを自由に語り合いましょう！</p>
+
+      <div class="filter-controls">
+        <!-- ネタバレ切り替え -->
+        <div class="spoiler-filter">
+          <label for="spoiler-select">ネタバレ表示：</label>
+          <select id="spoiler-select">
+            <option value="all">すべて表示</option>
+            <option value="none" selected>ネタバレなしのみ</option>
+            <option value="only">ネタバレありのみ</option>
+          </select>
+        </div>
+
+        <!-- ソート順 -->
+        <div class="sort-filter">
+          <label for="sort-select">並び替え：</label>
+          <select id="sort-select">
+            <option value="newest">新しい順</option>
+            <option value="oldest">古い順</option>
+            <option value="favorite">いいねぇ数順</option>
+            <option value="comment">コメント数順</option>
+          </select>
+        </div>
+
+      </div>
+
+      <nav class="pagination"></nav>
+
+      <ul id="theory-list"></ul>
+
+      <nav class="pagination"></nav>
+
+      <template id="theory-item-template">
+        <li>
+          <article class="theory-item">
+            <!-- theory-listは最新の考察のように、映画タイトルを絞らずに表示する可能性があるため、リンクを作成？ -->
+            <a class="movie-link" href=""></a>
+            <span class="spoiler-badge"></span>
+            <time class="created-at" datetime=""></time>
+            <h3 class="theory-title">
+              <a class="theory-link" href=""></a>
+            </h3>
+            <p class="theory-excerpt"></p>
+            <span class="username"></span>
+            <span class="favorite-count"></span>
+            <span class="comment-count"></span>
+          </article>
+        </li>
+      </template>
+    </main>
+
+    <!-- 共通ヘッダー枠 -->
+    <footer id="site-footer"></footer>
+
+    <!-- ページに対応するjs -->
+    <script type="module" src="/js/theory-list.js"></script>
+  </body>
+</html>
