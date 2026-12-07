@@ -14,8 +14,8 @@ const state = {
   allTheorylist: [],
   spoilerFilter: "none",
   sortBy: "newest",
-  currentPage: 1
-}
+  currentPage: 1,
+};
 // #endregion
 
 // #region 2. init / updateView
@@ -38,8 +38,9 @@ function updateView() {
   const filtered = filterTheoryList(state.allTheorylist, state.spoilerFilter);
   const sorted = sortTheoryList(filtered, state.sortBy);
   const pageItems = sliceTheoryListByPage(sorted, state.currentPage);
-  renderTheoryList(pageItems);
 
+  renderTheoryList(pageItems);
+  renderPagination(sorted.length, state.currentPage);
 }
 // #endregion
 
@@ -54,7 +55,7 @@ function filterTheoryList(theoryList, showSpoiler) {
   switch (showSpoiler) {
     case "none":
       return theoryList.filter((theory) => !theory.isSpoiler);
-    
+
     case "only":
       return theoryList.filter((theory) => theory.isSpoiler);
 
@@ -103,7 +104,7 @@ function sliceTheoryListByPage(theoryList, currentPage) {
 
   return theoryList.slice(startIndex, endIndex);
 }
-// #endregion 
+// #endregion
 
 // #region 4. 画面描画
 /**
@@ -120,7 +121,7 @@ function createTheoryItem(theory) {
   movieLinkElm.href = `/theory-list.html?movieId=${theory.movieId}`;
 
   const spoilerBadgeElm = /** @type {HTMLSpanElement} */ (clone.querySelector(".spoiler-badge"));
-  spoilerBadgeElm.textContent = (theory.isSpoiler) ? "ネタバレあり" : "ネタバレ無し";
+  spoilerBadgeElm.textContent = theory.isSpoiler ? "ネタバレあり" : "ネタバレ無し";
   spoilerBadgeElm.classList.add(`${theory.isSpoiler ? "is-spoiler" : "no-spoiler"}`);
 
   const createdAtElm = /** @type {HTMLTimeElement} */ (clone.querySelector(".created-at"));
@@ -165,11 +166,11 @@ function renderTheoryList(theoryList) {
 
 /**
  * タブとページ内のタイトルを更新する
- * @param {string | null} movieTitle 
+ * @param {string | null} movieTitle
  * @returns {void}
  */
 function updatePageTitle(movieTitle) {
-  const title = (movieTitle != null) ? movieTitle : "最新";
+  const title = movieTitle != null ? movieTitle : "最新";
   const pageTitle = `${title}の考察一覧`;
 
   document.title = `${pageTitle} - Fukabori Cinema`;
@@ -178,10 +179,64 @@ function updatePageTitle(movieTitle) {
   movieTitleElm.textContent = pageTitle;
 }
 
-function renderPagination() {
-  // TODO: ページネーションのための関数を作る
+/**
+ * .paginationにページボタンを描画する
+ * @param {number} totalCount
+ * @param {number} currentPage
+ * @returns {void}
+ */
+function renderPagination(totalCount, currentPage) {
+  const paginationContainers = document.querySelectorAll(".pagination");
+  const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
+
+  paginationContainers.forEach((container) => {
+    container.textContent = "";
+
+    if (totalPages <= 1) {
+      return;
+    }
+
+    const prevButton = createPageButton("前へ", currentPage - 1, currentPage === 1);
+    container.appendChild(prevButton);
+
+    for (let page = 1; page <= totalPages; page++) {
+      const isCurrent = page === currentPage;
+      const pageButton = createPageButton(String(page), page, isCurrent, isCurrent);
+      container.appendChild(pageButton);
+    }
+
+    const nextButton = createPageButton("次へ", currentPage + 1, currentPage === totalPages);
+    container.appendChild(nextButton);
+  });
 }
 // #endregion
+
+/**
+ * ページネーション用のボタン要素を作るための関数
+ * @param {string} label ボタンに表示される文字列
+ * @param {number} targetPage クリックされたページ
+ * @param {boolean} isDisabled ボタンを触れないように切り替える
+ * @param {boolean} isActive 現在選ばれていれば描画内容を変える(色を変える)
+ * @returns {HTMLButtonElement}
+ */
+function createPageButton(label, targetPage, isDisabled = false, isActive = false) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.disabled = isDisabled;
+
+  if (isActive) {
+    button.classList.add("is-active");
+  }
+
+  button.addEventListener("click", () => {
+    state.currentPage = targetPage;
+    updateView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  return button;
+}
 
 // #region 5. イベント登録
 // プルダウンの変更をキャッチするためにイベントリスナーを登録する
