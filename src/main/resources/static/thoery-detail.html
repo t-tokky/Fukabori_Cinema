@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ページタイトル</title>
+  </head>
+  <body>
+    <!-- 共通ヘッダー枠 -->
+    <header id="site-header"></header>
+
+    <!-- ページ固有コンテンツ -->
+    <main>
+      <article class="theory-detail">
+        <a id="detail-movie-title" class="detail-movie-title" href=""></a>
+        <span id="detail-spoiler-badge" class="spoiler-badge"></span>
+        <time id="detail-created-at" class="created-at" datetime=""></time>
+        <h2 id="detail-theory-title" class="detail-theory-title"></h2>
+        <span id="detail-username" class="detail-username"></span>
+        <p id="detail-content" class="detail-content"></p>
+        <button type="button">
+          <span id="detail-favorite-count" class="detail-favorite-count"></span>
+        </button>
+        <span id="detail-comment-count" class="detail-comment-count"></span>
+      </article>
+
+      <section id="comment-section" class="comment-section">
+        <h3>コメント欄</h3>
+        <ul id="comment-list" class="comment-list"></ul>
+      </section>
+
+      <section id="comment-post" class="comment-section">
+        <h3>コメントを投稿する</h3>
+        <form id="comment-form" class="comment-form">
+          <label for="comment-username-input">ユーザー名：</label>
+          <input type="text" id="comment-username-input" placeholder="名前を入力" />
+          <label for="comment-content-input">コメント</label>
+          <textarea name="comment-content-input" id="comment-content-input" rows="4"></textarea>
+          <button type="submit" class="">コメントを投稿</button>
+        </form>
+      </section>
+
+      <template id="comment-item-template">
+        <li>
+          <span class="comment-username"></span>
+          <p class="comment-content"></p>
+        </li>
+      </template>
+    </main>
+
+    <!-- 共通ヘッダー枠 -->
+    <footer id="site-footer"></footer>
+
+    <!-- ページに対応するjs -->
+    <script type="module" src="js/theory-detail.js"></script>
+  </body>
+</html>
