@@ -29,8 +29,42 @@ export async function getMovieList() {
  */
 export async function getTheoryList(movieId) {
   // != nullでnullとundefindならクエリを作らない(theory-listから引数が入力されない可能性があるため)
-  const query = (movieId != null) ? `?movieId=${encodeURIComponent(movieId)}` : ""; 
+  const query = movieId != null ? `?movieId=${encodeURIComponent(movieId)}` : "";
   const response = await fetch(`/api/theories${query}`);
+  if (!response.ok) {
+    throw new Error(`${response.status}: ${response.statusText}`);
+  }
+
+  return await response.json();
+}
+
+/**
+ * @param {number | string | null} [theoryId]
+ * @returns {Promise<TheoryResponse>}
+ */
+export async function getTheoryDetail(theoryId) {
+  if (theoryId == null) {
+    throw new Error("theoryIdは必須です");
+  }
+
+  const response = await fetch(`/api/theories/${theoryId}`);
+  if (!response.ok) {
+    throw new Error(`${response.status}: ${response.statusText}`);
+  }
+
+  return await response.json();
+}
+
+/**
+ * @param {number | string | null} [theoryId]
+ * @returns {Promise<CommentResponseList>}
+ */
+export async function getCommentList(theoryId) {
+  if (theoryId == null) {
+    throw new Error("theoryIdは必須です");
+  }
+
+  const response = await fetch(`/api/theories/${theoryId}/comments`);
   if (!response.ok) {
     throw new Error(`${response.status}: ${response.statusText}`);
   }

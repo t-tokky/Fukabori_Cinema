@@ -130,7 +130,7 @@ function createTheoryItem(theory) {
 
   const theoryLinkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".theory-link"));
   theoryLinkElm.textContent = theory.title;
-  theoryLinkElm.href = `/theory.html?theoryId=${theory.id}`;
+  theoryLinkElm.href = `/theory-detail.html?theoryId=${theory.id}`;
 
   const theoryExcerptElm = /** @type {HTMLParagraphElement} */ (clone.querySelector(".theory-excerpt"));
   theoryExcerptElm.textContent = theory.content;
