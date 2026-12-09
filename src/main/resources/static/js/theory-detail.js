@@ -1,10 +1,12 @@
 // @ts-check
 
-import { getTheoryDetail } from "./api.js";
+import { getCommentList, getTheoryDetail, postComment } from "./api.js";
 import { formatDateTime } from "./utility.js";
 
 /** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
+/** @typedef {import("./types.js").CommentResponse} CommentResponse */
 /** @typedef {import("./types.js").CommentResponseList} CommentResponseList */
+/** @typedef {import("./types.js").CommentRequest} CommentRequest */
 
 // コメントリスト取得のための状態？
 const state = {
@@ -13,7 +15,7 @@ const state = {
 
 document.addEventListener("DOMContentLoaded", () => {
   init();
-})
+});
 
 async function init() {
   try {
@@ -26,12 +28,18 @@ async function init() {
 
     const detail = await getTheoryDetail(state.theoryId);
     renderDetail(detail);
+
+    const commentListResponse = await getCommentList(state.theoryId);
+    renderCommentList(commentListResponse.commentList);
+
+    setupCommentForm();
   } catch (error) {
     console.log("initエラー", error);
   }
 }
 
 /**
+ * 考察詳細の表示
  * @param {TheoryResponse} detail
  */
 function renderDetail(detail) {
@@ -43,7 +51,7 @@ function renderDetail(detail) {
   spoilerBadgeElm.textContent = detail.isSpoiler ? "ネタバレあり" : "ネタバレなし";
   spoilerBadgeElm.classList.add(detail.isSpoiler ? "is-spoiler" : "no-spoiler");
 
-  const createdAtElm = /** @type {HTMLTimeElement} */  (document.getElementById("detail-created-at"));
+  const createdAtElm = /** @type {HTMLTimeElement} */ (document.getElementById("detail-created-at"));
   createdAtElm.dateTime = detail.createdAt;
   createdAtElm.textContent = formatDateTime(detail.createdAt);
 
@@ -59,7 +67,86 @@ function renderDetail(detail) {
   const favoriteCountElm = /** @type {HTMLSpanElement} */ (document.getElementById("detail-favorite-count"));
   favoriteCountElm.textContent = String(detail.favoriteCount);
 
-  const commentCountElm = /** @type {HTMLSpanElement} */  (document.getElementById("detail-comment-count"));
+  const commentCountElm = /** @type {HTMLSpanElement} */ (document.getElementById("detail-comment-count"));
   commentCountElm.textContent = String(detail.commentCount);
+}
 
+/**
+ * コメント一件分のitemを作成
+ * @param {CommentResponse} comment
+ * @returns {DocumentFragment}
+ */
+function createCommentItem(comment) {
+  const template = /** @type {HTMLTemplateElement} */ (document.getElementById("comment-item-template"));
+  const clone = /** @type {DocumentFragment} */ (template.content.cloneNode(true));
+
+  const usernameElm = /** @type {HTMLSpanElement} */ (clone.querySelector(".comment-username"));
+  usernameElm.textContent = comment.username;
+
+  const createdAtElm = /** @type {HTMLTimeElement} */ (clone.querySelector(".comment-created-at"));
+  createdAtElm.dateTime = comment.createdAt;
+  createdAtElm.textContent = formatDateTime(comment.createdAt);
+
+  const contentElm = /** @type {HTMLParagraphElement} */ (clone.querySelector(".comment-content"));
+  contentElm.textContent = comment.content;
+
+  return clone;
+}
+
+/**
+ * itemを組み合わせたリストを作成
+ * @param {CommentResponse[]} commentList
+ */
+function renderCommentList(commentList) {
+  const commentListElm = /** @type {HTMLElement} */ (document.getElementById("comment-list"));
+  const fragment = document.createDocumentFragment();
+
+  commentList.forEach((comment) => {
+    const item = createCommentItem(comment);
+    fragment.appendChild(item);
+  });
+
+  commentListElm.replaceChildren(fragment);
+}
+
+function setupCommentForm() {
+  const formElm = /** @type {HTMLFormElement} */ (document.getElementById("comment-form"));
+  formElm.addEventListener("submit", handleCommentSubmit);
+}
+
+/**
+ * @param {SubmitEvent} event
+ */
+async function handleCommentSubmit(event) {
+  event.preventDefault();
+  const usernameElm = /** @type {HTMLInputElement} */ (document.getElementById("comment-username-input"));
+  const contentElm = /** @type {HTMLTextAreaElement} */ (document.getElementById("comment-content-input"));
+
+  const inputComment = /** @type {CommentRequest} */ ({
+    theoryId: Number(state.theoryId),
+    username: usernameElm.value,
+    content: contentElm.value,
+  });
+
+  const requestComment = validateComment(inputComment);
+  const postedComment = await postComment(Number(state.theoryId), requestComment);
+
+  appendComment(postedComment);
+}
+
+/**
+ * @param {CommentRequest} input
+ * @returns {CommentRequest}
+ */
+function validateComment(input) {
+  return input;
+}
+
+/**
+ * @param {CommentResponse} postedComment
+ */
+function appendComment(postedComment) {
+  const newComment = createCommentItem(postedComment);
+  const commentListElm = /** @type {HTMLElement} */ (document.getElementById("comment-list"));
+  commentListElm.appendChild(newComment);
 }

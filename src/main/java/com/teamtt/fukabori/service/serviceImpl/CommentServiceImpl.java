@@ -2,6 +2,7 @@ package com.teamtt.fukabori.service.serviceImpl;
 
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,11 +19,13 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class CommentServiceImpl implements CommentService{
 
+    private static final Sort sort = Sort.by(Sort.Direction.ASC, Comment::getCreatedAt, Comment::getId);
+
     private final CommentRepository commentRepository;
 
     @Override 
     public CommentResponseList getCommentList(Integer theoryId) {
-        List<Comment> commentList = commentRepository.findByTheoryId(theoryId);
+        List<Comment> commentList = commentRepository.findByTheoryId(theoryId, sort);
         List<CommentResponse> dtoList = commentList.stream()
                 .map(comment -> CommentResponse.form(comment))
                 .toList();

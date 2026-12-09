@@ -71,3 +71,24 @@ export async function getCommentList(theoryId) {
 
   return await response.json();
 }
+
+/**
+ * @param {number} theoryId
+ * @param {CommentRequest} commentRequest
+ * @returns {Promise<CommentResponse>}
+ */
+export async function postComment(theoryId, commentRequest) {
+  const response = await fetch(`/api/theories/${theoryId}/comments`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(commentRequest),
+  });
+
+  if (!response.ok) {
+    throw new Error("コメント投稿に失敗しました");
+  }
+
+  return await response.json();
+}
