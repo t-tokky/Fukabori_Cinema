@@ -1,6 +1,6 @@
 // @ts-check
 
-import { getCommentList, getTheoryDetail, postComment } from "./api.js";
+import { decrementFavorite, getCommentList, getTheoryDetail, incrementFavorite, postComment } from "./api.js";
 import { formatDateTime } from "./utility.js";
 
 /** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
@@ -8,17 +8,18 @@ import { formatDateTime } from "./utility.js";
 /** @typedef {import("./types.js").CommentResponseList} CommentResponseList */
 /** @typedef {import("./types.js").CommentRequest} CommentRequest */
 
-// 定数
+// #region 1. 状態・定数
 const DEFAULT_COMMENT_USERNAME = "ななし";
-// コメントリスト取得のための状態？
+const FAVORITED_PREFIX = "favorited_theoryId_";
+
 const state = {
   theoryId: "",
+  isFavorited: false,
+  favoriteKey: ""
 };
+// #endregion
 
-document.addEventListener("DOMContentLoaded", () => {
-  init();
-});
-
+// #region 2. init
 async function init() {
   try {
     const params = new URLSearchParams(window.location.search);
@@ -27,6 +28,8 @@ async function init() {
       throw new Error("パラメータが無効です");
     }
     state.theoryId = theoryId;
+    state.isFavorited = localStorage.getItem(FAVORITED_PREFIX + state.theoryId) !== null;
+    state.favoriteKey = FAVORITED_PREFIX + state.theoryId;
 
     const detail = await getTheoryDetail(state.theoryId);
     renderDetail(detail);
@@ -35,11 +38,15 @@ async function init() {
     renderCommentList(commentListResponse.commentList);
 
     setupCommentForm();
+
+    setupFavoButton();
   } catch (error) {
     console.log("initエラー", error);
   }
 }
+// #endregion
 
+// #region 3. 考察詳細枠 (theory-detail)
 /**
  * 考察詳細の表示
  * @param {TheoryResponse} detail
@@ -72,7 +79,9 @@ function renderDetail(detail) {
   const commentCountElm = /** @type {HTMLSpanElement} */ (document.getElementById("detail-comment-count"));
   commentCountElm.textContent = String(detail.commentCount);
 }
+// #endregion
 
+// #region 4. コメント一覧枠 (comment-section)
 /**
  * コメント一件分のitemを作成
  * @param {CommentResponse} comment
@@ -110,7 +119,9 @@ function renderCommentList(commentList) {
 
   commentListElm.replaceChildren(fragment);
 }
+// #endregion
 
+// #region 5. コメント投稿機能枠 (comment-post)
 function setupCommentForm() {
   const formElm = /** @type {HTMLFormElement} */ (document.getElementById("comment-form"));
   formElm.addEventListener("submit", handleCommentSubmit);
@@ -136,14 +147,10 @@ async function handleCommentSubmit(event) {
   });
 
   const validatedResult = validateComment(inputComment);
-  if (validatedResult.hasError) {
-    usernameErrorElm.textContent = validatedResult.usernameMessage;
-    contentErrorElm.textContent = validatedResult.contentMessage;
-    return;
-  } else {
-    usernameErrorElm.replaceChildren();
-    contentErrorElm.replaceChildren();
-  }
+  usernameErrorElm.textContent = validatedResult.usernameMessage;
+  contentErrorElm.textContent = validatedResult.contentMessage;
+
+  if (validatedResult.hasError) return;
 
   try {
     const postedComment = await postComment(inputComment.theoryId, inputComment);
@@ -188,12 +195,43 @@ function appendComment(postedComment) {
   const newComment = createCommentItem(postedComment);
   const commentListElm = /** @type {HTMLElement} */ (document.getElementById("comment-list"));
   commentListElm.appendChild(newComment);
+  // TODO: APIからもらったコメント数をもとに表示を更新する必要がある
+  const commentCountElm = /** @type {HTMLSpanElement} */ (document.getElementById("detail-comment-count"));
+}
+// #endregion
+
+// #region 6. いいねぇ機能
+function setupFavoButton() {
+  const favoButtonElm = /** @type {HTMLButtonElement} */ (document.getElementById("detail-favorite-button"));
+  favoButtonElm.addEventListener("click", handleFavoClick);
 }
 
-function setupFavoButton() {}
+async function handleFavoClick() {
+  let favoriteCount;
 
-function handleFavoClick() {}
+  if (state.isFavorited) {
+    favoriteCount = await decrementFavorite(Number(state.theoryId));
+    localStorage.removeItem(state.favoriteKey);
+  } else {
+    favoriteCount = await incrementFavorite(Number(state.theoryId));
+    localStorage.setItem(state.favoriteKey, "true");
+  }
+  state.isFavorited = !state.isFavorited;
+  
+  renderFavoButton(favoriteCount);
+}
 
-function renderFavoButton() {}
+/**
+ * @param {number} favoriteCount
+ */
+function renderFavoButton(favoriteCount) {
+  const favoriteCountElm = /** @type {HTMLSpanElement} */ (document.getElementById("detail-favorite-count"));
+  favoriteCountElm.textContent = String(favoriteCount);
+  favoriteCountElm.classList.toggle("is-favorited", state.isFavorited);
+}
 
-// localStorageの操作をする関数
+// #endregion
+
+document.addEventListener("DOMContentLoaded", () => {
+  init();
+});
