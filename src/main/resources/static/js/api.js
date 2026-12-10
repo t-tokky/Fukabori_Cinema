@@ -92,3 +92,31 @@ export async function postComment(theoryId, commentRequest) {
 
   return await response.json();
 }
+
+/**
+ * @param {number} theoryId
+ * @returns {Promise<number>}
+ */
+export async function incrementFavorite(theoryId) {
+  const response = await fetch(`/api/theories/${theoryId}/favorite`, { method: "POST" });
+
+  if (!response.ok) {
+    throw new Error("いいねぇの加算に失敗しました");
+  }
+
+  return await response.json();
+}
+
+/**
+ * @param {number} theoryId
+ * @returns {Promise<number>}
+ */
+export async function decrementFavorite(theoryId) {
+  const response = await fetch(`/api/theories/${theoryId}/favorite`, { method: "DELETE" });
+
+  if (!response.ok) {
+    throw new Error("いいねぇの減算に失敗しました");
+  }
+
+  return await response.json();
+}

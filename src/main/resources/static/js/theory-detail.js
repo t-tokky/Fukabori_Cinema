@@ -8,6 +8,8 @@ import { formatDateTime } from "./utility.js";
 /** @typedef {import("./types.js").CommentResponseList} CommentResponseList */
 /** @typedef {import("./types.js").CommentRequest} CommentRequest */
 
+// 定数
+const DEFAULT_COMMENT_USERNAME = "ななし";
 // コメントリスト取得のための状態？
 const state = {
   theoryId: "",
@@ -119,27 +121,64 @@ function setupCommentForm() {
  */
 async function handleCommentSubmit(event) {
   event.preventDefault();
+  // フォームリセットのためにオブジェクトを保持しておく(awaitの前に取得しておかないとエラーになる)
+  const formElm = /** @type {HTMLFormElement} */ (event.currentTarget);
   const usernameElm = /** @type {HTMLInputElement} */ (document.getElementById("comment-username-input"));
   const contentElm = /** @type {HTMLTextAreaElement} */ (document.getElementById("comment-content-input"));
 
+  const usernameErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-username-error"));
+  const contentErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-content-error"));
+
   const inputComment = /** @type {CommentRequest} */ ({
     theoryId: Number(state.theoryId),
-    username: usernameElm.value,
-    content: contentElm.value,
+    username: usernameElm.value.trim() || DEFAULT_COMMENT_USERNAME,
+    content: contentElm.value.trim(),
   });
 
-  const requestComment = validateComment(inputComment);
-  const postedComment = await postComment(Number(state.theoryId), requestComment);
+  const validatedResult = validateComment(inputComment);
+  if (validatedResult.hasError) {
+    usernameErrorElm.textContent = validatedResult.usernameMessage;
+    contentErrorElm.textContent = validatedResult.contentMessage;
+    return;
+  } else {
+    usernameErrorElm.replaceChildren();
+    contentErrorElm.replaceChildren();
+  }
 
-  appendComment(postedComment);
+  try {
+    const postedComment = await postComment(inputComment.theoryId, inputComment);
+    appendComment(postedComment);
+
+    formElm.reset();
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 /**
  * @param {CommentRequest} input
- * @returns {CommentRequest}
  */
 function validateComment(input) {
-  return input;
+  const result = {
+    usernameMessage: "",
+    contentMessage: "",
+    hasError: false,
+  };
+  if (input.username.length > 20) {
+    // TODO: 通知内容は後で編集
+    result.usernameMessage = "投稿者名が長すぎます。20文字以下にしてください。";
+    result.hasError = true;
+  }
+
+  if (input.content.length <= 0) {
+    result.contentMessage = "コメントが入力されていません。";
+    result.hasError = true;
+  } else if (input.content.length > 140) {
+    result.contentMessage = "コメントが長すぎます。140文字以下にしてください";
+    result.hasError = true;
+  }
+
+  return result;
 }
 
 /**
@@ -150,3 +189,11 @@ function appendComment(postedComment) {
   const commentListElm = /** @type {HTMLElement} */ (document.getElementById("comment-list"));
   commentListElm.appendChild(newComment);
 }
+
+function setupFavoButton() {}
+
+function handleFavoClick() {}
+
+function renderFavoButton() {}
+
+// localStorageの操作をする関数
