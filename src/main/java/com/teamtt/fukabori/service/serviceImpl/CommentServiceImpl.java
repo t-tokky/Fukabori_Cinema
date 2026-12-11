@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.teamtt.fukabori.entity.Comment;
 import com.teamtt.fukabori.repository.CommentRepository;
 import com.teamtt.fukabori.repository.dto.request.CommentRequest;
+import com.teamtt.fukabori.repository.dto.response.CommentPostResponse;
 import com.teamtt.fukabori.repository.dto.response.CommentResponse;
 import com.teamtt.fukabori.repository.dto.response.CommentResponseList;
 import com.teamtt.fukabori.service.CommentService;
@@ -34,7 +35,9 @@ public class CommentServiceImpl implements CommentService{
 
     @Transactional 
     @Override 
-    public CommentResponse createComment(CommentRequest request) {
-        return CommentResponse.form(commentRepository.save(request.toEntity()));
+    public CommentPostResponse createComment(CommentRequest request) {
+        CommentResponse postComment = CommentResponse.form(commentRepository.save(request.toEntity()));
+        Long commentCount = commentRepository.countByTheoryId(request.theoryId());
+        return new CommentPostResponse(postComment, commentCount);
     }
 }

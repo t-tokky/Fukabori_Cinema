@@ -5,6 +5,7 @@ import { formatDateTime } from "./utility.js";
 
 /** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
 /** @typedef {import("./types.js").CommentResponse} CommentResponse */
+/** @typedef {import("./types.js").CommentPostResponse} CommentPostResponse */
 /** @typedef {import("./types.js").CommentResponseList} CommentResponseList */
 /** @typedef {import("./types.js").CommentRequest} CommentRequest */
 
@@ -15,7 +16,7 @@ const FAVORITED_PREFIX = "favorited_theoryId_";
 const state = {
   theoryId: "",
   isFavorited: false,
-  favoriteKey: ""
+  favoriteKey: "",
 };
 // #endregion
 
@@ -189,14 +190,15 @@ function validateComment(input) {
 }
 
 /**
- * @param {CommentResponse} postedComment
+ * @param {CommentPostResponse} postedComment
  */
 function appendComment(postedComment) {
-  const newComment = createCommentItem(postedComment);
+  const newComment = createCommentItem(postedComment.commentResponse);
   const commentListElm = /** @type {HTMLElement} */ (document.getElementById("comment-list"));
   commentListElm.appendChild(newComment);
-  // TODO: APIからもらったコメント数をもとに表示を更新する必要がある
+
   const commentCountElm = /** @type {HTMLSpanElement} */ (document.getElementById("detail-comment-count"));
+  commentCountElm.textContent = String(postedComment.commentCount);
 }
 // #endregion
 
@@ -217,14 +219,14 @@ async function handleFavoClick() {
     localStorage.setItem(state.favoriteKey, "true");
   }
   state.isFavorited = !state.isFavorited;
-  
-  renderFavoButton(favoriteCount);
+
+  renderFavorite(favoriteCount);
 }
 
 /**
  * @param {number} favoriteCount
  */
-function renderFavoButton(favoriteCount) {
+function renderFavorite(favoriteCount) {
   const favoriteCountElm = /** @type {HTMLSpanElement} */ (document.getElementById("detail-favorite-count"));
   favoriteCountElm.textContent = String(favoriteCount);
   favoriteCountElm.classList.toggle("is-favorited", state.isFavorited);

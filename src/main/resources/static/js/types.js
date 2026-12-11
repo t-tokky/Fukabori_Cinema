@@ -63,6 +63,13 @@
  */
 
 /**
+ * コメント投稿後のresponse
+ * @typedef {object} CommentPostResponse
+ * @property {CommentResponse} commentResponse
+ * @property {number} commentCount
+ */
+
+/**
  * コメントリストのResponse
  * @typedef {object} CommentResponseList
  * @property {CommentResponse[]} commentList
@@ -80,5 +87,4 @@
 // #endregion
 
 // モジュールとして認識させるための記述
-export { };
-
+export {};

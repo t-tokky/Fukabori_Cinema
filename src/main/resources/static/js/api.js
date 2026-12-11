@@ -7,6 +7,7 @@
 /** @typedef {import("./types.js").TheoryResponseList} TheoryResponseList */
 /** @typedef {import("./types.js").TheoryRequest} TheoryRequest */
 /** @typedef {import("./types.js").CommentResponse} CommentResponse */
+/** @typedef {import("./types.js").CommentPostResponse} CommentPostResponse */
 /** @typedef {import("./types.js").CommentResponseList} CommentResponseList */
 /** @typedef {import("./types.js").CommentRequest} CommentRequest */
 // #endregion
@@ -75,7 +76,7 @@ export async function getCommentList(theoryId) {
 /**
  * @param {number} theoryId
  * @param {CommentRequest} commentRequest
- * @returns {Promise<CommentResponse>}
+ * @returns {Promise<CommentPostResponse>}
  */
 export async function postComment(theoryId, commentRequest) {
   const response = await fetch(`/api/theories/${theoryId}/comments`, {
