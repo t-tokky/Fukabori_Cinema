@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.teamtt.fukabori.repository.dto.request.CommentRequest;
-import com.teamtt.fukabori.repository.dto.response.CommentResponse;
+import com.teamtt.fukabori.repository.dto.response.CommentPostResponse;
 import com.teamtt.fukabori.repository.dto.response.CommentResponseList;
 import com.teamtt.fukabori.service.CommentService;
 
@@ -33,7 +33,7 @@ public class CommentController {
 
     @PostMapping
     @ResponseStatus (HttpStatus.CREATED)
-    public CommentResponse createComment(@RequestBody CommentRequest request) {
+    public CommentPostResponse createComment(@RequestBody CommentRequest request) {
         return commentService.createComment(request);
     }
     

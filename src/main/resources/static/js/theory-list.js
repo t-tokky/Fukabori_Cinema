@@ -121,8 +121,8 @@ function createTheoryItem(theory) {
   movieLinkElm.href = `/theory-list.html?movieId=${theory.movieId}`;
 
   const spoilerBadgeElm = /** @type {HTMLSpanElement} */ (clone.querySelector(".spoiler-badge"));
-  spoilerBadgeElm.textContent = theory.isSpoiler ? "ネタバレあり" : "ネタバレ無し";
-  spoilerBadgeElm.classList.add(`${theory.isSpoiler ? "is-spoiler" : "no-spoiler"}`);
+  spoilerBadgeElm.textContent = theory.isSpoiler ? "ネタバレあり" : "ネタバレなし";
+  spoilerBadgeElm.classList.add(theory.isSpoiler ? "is-spoiler" : "no-spoiler");
 
   const createdAtElm = /** @type {HTMLTimeElement} */ (clone.querySelector(".created-at"));
   createdAtElm.dateTime = theory.createdAt; // ユーザーには表示されない
@@ -130,7 +130,7 @@ function createTheoryItem(theory) {
 
   const theoryLinkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".theory-link"));
   theoryLinkElm.textContent = theory.title;
-  theoryLinkElm.href = `/theory.html?theoryId=${theory.id}`;
+  theoryLinkElm.href = `/theory-detail.html?theoryId=${theory.id}`;
 
   const theoryExcerptElm = /** @type {HTMLParagraphElement} */ (clone.querySelector(".theory-excerpt"));
   theoryExcerptElm.textContent = theory.content;
