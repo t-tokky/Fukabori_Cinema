@@ -121,3 +121,14 @@ export async function decrementFavorite(theoryId) {
 
   return await response.json();
 }
+
+/**
+ * @param {TheoryRequest} theory
+ * @returns {TheoryResponse}
+ */
+export async function postTheory(theory) {
+  const response = await fetch("/api/theories", {
+    method: "POST",
+    Appli,
+  });
+}
