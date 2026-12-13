@@ -124,11 +124,20 @@ export async function decrementFavorite(theoryId) {
 
 /**
  * @param {TheoryRequest} theory
- * @returns {TheoryResponse}
+ * @returns {Promise<TheoryResponse>}
  */
 export async function postTheory(theory) {
   const response = await fetch("/api/theories", {
     method: "POST",
-    Appli,
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(theory)
   });
+
+  if (!response.ok) {
+    throw new Error("考察投稿で失敗しました");
+  }
+
+  return await response.json();
 }
