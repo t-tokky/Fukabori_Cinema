@@ -1,27 +1,37 @@
 // @ts-check
 
-import { postTheory } from "./api.js";
+import { postTheory, searchMovies } from "./api.js";
 
 /** @typedef {import("./types.js").TheoryRequest} TheoryRequest */
 /** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
+/** @typedef {import("./types.js").MovieResponse} MovieResponse */
 
+// #region 1. 状態・定数
 const DEFAULT_USERNAME = "ななし";
 
 const state = {
-  selectedMovieId: 1
-}
+  /** @type {number | null} */
+  selectedMovieId: null,
+  /** @type {number | null} */
+  searchTimerId: null,
+};
+// #endregion
 
+// #region 2. init
 async function init() {
   setupTheoryForm();
+  setupMovieInput();
 }
+// #endregion
 
+// #region 3. フォーム入力 (theory-post)
 function setupTheoryForm() {
   const formElm = /** @type {HTMLFormElement} */ (document.getElementById("theory-post"));
   formElm.addEventListener("submit", handleTheorySubmit);
 }
 
 /**
- * @param {SubmitEvent} event 
+ * @param {SubmitEvent} event
  */
 async function handleTheorySubmit(event) {
   event.preventDefault();
@@ -41,7 +51,7 @@ async function handleTheorySubmit(event) {
     username: usernameElm.value.trim() || DEFAULT_USERNAME,
     movieId: state.selectedMovieId,
     content: contentElm.value.trim(),
-    isSpoiler: isSpoilerElm.checked
+    isSpoiler: isSpoilerElm.checked,
   });
 
   const validatedResult = validateTheory(inputTheory);
@@ -53,7 +63,7 @@ async function handleTheorySubmit(event) {
   if (validatedResult.hasError) return;
 
   try {
-    const postedTheory = await postTheory(inputTheory);
+    await postTheory(inputTheory);
     window.location.href = "../post-success.html";
   } catch (error) {
     console.error(error);
@@ -61,15 +71,15 @@ async function handleTheorySubmit(event) {
 }
 
 /**
- * @param {TheoryRequest} input 
+ * @param {TheoryRequest} input
  */
 function validateTheory(input) {
   const result = {
     titleMessage: "",
     usernameMessage: "",
     movieTitleMessage: "",
-    contentMessage: "", 
-    hasError: false
+    contentMessage: "",
+    hasError: false,
   };
 
   if (input.title.length === 0) {
@@ -100,5 +110,99 @@ function validateTheory(input) {
 
   return result;
 }
+// #endregion
+
+// #region 4. 映画タイトルサジェスト (movie-title)
+function setupMovieInput() {
+  document.addEventListener("click", closeSuggestions);
+  const inputElm = /** @type {HTMLInputElement} */ (document.getElementById("movie-title"));
+  inputElm.addEventListener("input", handleMovieTitleInput);
+}
+
+/**
+ * @param {InputEvent} event
+ */
+function handleMovieTitleInput(event) {
+  const inputElm = /** @type {HTMLInputElement} */ (event.currentTarget);
+  state.selectedMovieId = null;
+  clearSearchTimer();
+
+  const query = inputElm.value;
+  if (query.trim() === "") {
+    clearMovieSuggestions();
+    return;
+  }
+
+  state.searchTimerId = setTimeout(async () => {
+    const response = await searchMovies(query);
+    renderMovieSuggestions(response.movieList);
+  }, 300);
+}
+
+/**
+ * @param {MovieResponse[]} movieList
+ */
+function renderMovieSuggestions(movieList) {
+  const movieSuggestionsElm = /** @type {HTMLUListElement} */ (document.getElementById("movie-suggestions"));
+  const fragment = document.createDocumentFragment();
+
+  if (movieList.length === 0) {
+    const messageElm = document.createElement("li");
+    messageElm.textContent = "候補が見つかりません。";
+    movieSuggestionsElm.replaceChildren(messageElm);
+    return;
+  }
+
+  movieList.forEach((movie) => {
+    const itemElm = /** @type {HTMLLIElement} */ (document.createElement("li"));
+
+    const buttonElm = /** @type {HTMLButtonElement} */ (document.createElement("button"));
+    buttonElm.type = "button";
+    buttonElm.textContent = movie.title;
+    buttonElm.addEventListener("click", () => selectMovie(movie));
+
+    itemElm.appendChild(buttonElm);
+    fragment.appendChild(itemElm);
+  });
+
+  movieSuggestionsElm.replaceChildren(fragment);
+}
+
+/**
+ * @param {MovieResponse} movie
+ */
+function selectMovie(movie) {
+  clearSearchTimer();
+
+  state.selectedMovieId = movie.id;
+  const inputElm = /** @type {HTMLInputElement} */ (document.getElementById("movie-title"));
+  inputElm.value = movie.title;
+  console.log(state.selectedMovieId);
+  clearMovieSuggestions();
+}
+
+function clearMovieSuggestions() {
+  const movieSuggestionsElm = /** @type {HTMLUListElement} */ (document.getElementById("movie-suggestions"));
+  movieSuggestionsElm.replaceChildren();
+}
+
+/**
+ * @param {Event} event
+ */
+function closeSuggestions(event) {
+  clearSearchTimer();
+  const movieSearchWrapperElm = /** @type {HTMLDivElement} */ (document.getElementById("movie-search-wrapper"));
+  if (event.target instanceof Node && !movieSearchWrapperElm.contains(event.target)) {
+    clearMovieSuggestions();
+  }
+}
+
+function clearSearchTimer() {
+  if (state.searchTimerId !== null) {
+    clearTimeout(state.searchTimerId);
+    state.searchTimerId = null;
+  }
+}
+// #endregion
 
 document.addEventListener("DOMContentLoaded", init);
