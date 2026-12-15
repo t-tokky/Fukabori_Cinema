@@ -1,5 +1,6 @@
 package com.teamtt.fukabori.service.serviceImpl;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.data.domain.Sort;
@@ -25,6 +26,20 @@ public class MovieServiceImpl implements MovieService{
         // 型安全に行くならEntity::getフィールド で指定
         List<Movie> movieList = movieRepository.findAll(Sort.by(Sort.Direction.ASC, Movie::getTitle));
         List<MovieResponse> dtoList = movieList.stream()
+                .map(movie -> MovieResponse.from(movie))
+                .toList();
+
+        return new MovieResponseList(dtoList);
+    }
+
+    @Override 
+    public MovieResponseList searchMovieList(String query) {
+        if (query == null || query.isBlank()) {
+            return new MovieResponseList(new ArrayList<MovieResponse>());
+        }
+
+        List<MovieResponse> dtoList =  movieRepository.findTop10ByTitleContainingIgnoreCaseOrderByTitleAsc(query.trim())
+                .stream()
                 .map(movie -> MovieResponse.from(movie))
                 .toList();
 

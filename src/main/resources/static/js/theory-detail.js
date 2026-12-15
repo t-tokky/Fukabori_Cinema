@@ -172,17 +172,18 @@ function validateComment(input) {
     contentMessage: "",
     hasError: false,
   };
+
   if (input.username.length > 20) {
     // TODO: 通知内容は後で編集
     result.usernameMessage = "投稿者名が長すぎます。20文字以下にしてください。";
     result.hasError = true;
   }
 
-  if (input.content.length <= 0) {
+  if (input.content.length === 0) {
     result.contentMessage = "コメントが入力されていません。";
     result.hasError = true;
   } else if (input.content.length > 140) {
-    result.contentMessage = "コメントが長すぎます。140文字以下にしてください";
+    result.contentMessage = "コメントが長すぎます。140文字以下にしてください。";
     result.hasError = true;
   }
 
@@ -234,6 +235,4 @@ function renderFavorite(favoriteCount) {
 
 // #endregion
 
-document.addEventListener("DOMContentLoaded", () => {
-  init();
-});
+document.addEventListener("DOMContentLoaded", init);

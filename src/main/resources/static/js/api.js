@@ -48,7 +48,7 @@ export async function getTheoryDetail(theoryId) {
     throw new Error("theoryIdは必須です");
   }
 
-  const response = await fetch(`/api/theories/${theoryId}`);
+  const response = await fetch(`/api/theories/${encodeURIComponent(theoryId)}`);
   if (!response.ok) {
     throw new Error(`${response.status}: ${response.statusText}`);
   }
@@ -65,7 +65,7 @@ export async function getCommentList(theoryId) {
     throw new Error("theoryIdは必須です");
   }
 
-  const response = await fetch(`/api/theories/${theoryId}/comments`);
+  const response = await fetch(`/api/theories/${encodeURIComponent(theoryId)}/comments`);
   if (!response.ok) {
     throw new Error(`${response.status}: ${response.statusText}`);
   }
@@ -79,7 +79,7 @@ export async function getCommentList(theoryId) {
  * @returns {Promise<CommentPostResponse>}
  */
 export async function postComment(theoryId, commentRequest) {
-  const response = await fetch(`/api/theories/${theoryId}/comments`, {
+  const response = await fetch(`/api/theories/${encodeURIComponent(theoryId)}/comments`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -99,7 +99,7 @@ export async function postComment(theoryId, commentRequest) {
  * @returns {Promise<number>}
  */
 export async function incrementFavorite(theoryId) {
-  const response = await fetch(`/api/theories/${theoryId}/favorite`, { method: "POST" });
+  const response = await fetch(`/api/theories/${encodeURIComponent(theoryId)}/favorite`, { method: "POST" });
 
   if (!response.ok) {
     throw new Error("いいねぇの加算に失敗しました");
@@ -113,11 +113,40 @@ export async function incrementFavorite(theoryId) {
  * @returns {Promise<number>}
  */
 export async function decrementFavorite(theoryId) {
-  const response = await fetch(`/api/theories/${theoryId}/favorite`, { method: "DELETE" });
+  const response = await fetch(`/api/theories/${encodeURIComponent(theoryId)}/favorite`, { method: "DELETE" });
 
   if (!response.ok) {
     throw new Error("いいねぇの減算に失敗しました");
   }
 
+  return await response.json();
+}
+
+/**
+ * @param {TheoryRequest} theory
+ * @returns {Promise<TheoryResponse>}
+ */
+export async function postTheory(theory) {
+  const response = await fetch("/api/theories", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(theory),
+  });
+
+  if (!response.ok) {
+    throw new Error("考察投稿で失敗しました");
+  }
+
+  return await response.json();
+}
+
+/**
+ * @param {string} query
+ * @returns {Promise<MovieResponseList>}
+ */
+export async function searchMovies(query) {
+  const response = await fetch(`/api/movies/search?q=${encodeURIComponent(query)}`);
   return await response.json();
 }
