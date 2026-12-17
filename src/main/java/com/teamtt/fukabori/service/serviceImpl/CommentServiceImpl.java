@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.teamtt.fukabori.entity.Comment;
+import com.teamtt.fukabori.exception.ResourceNotFoundException;
 import com.teamtt.fukabori.repository.CommentRepository;
 import com.teamtt.fukabori.repository.TheoryRepository;
 import com.teamtt.fukabori.repository.dto.request.CommentRequest;
@@ -38,7 +39,9 @@ public class CommentServiceImpl implements CommentService{
     @Transactional 
     @Override 
     public CommentPostResponse createComment(CommentRequest request) {
-        if (!theoryRepository.existsById(request.theoryId())) throw new RuntimeException();
+        if (!theoryRepository.existsById(request.theoryId())) {
+            throw ResourceNotFoundException.of("考察", request.theoryId());
+        }
 
         Comment savedComment = commentRepository.save(request.toEntity());
         CommentResponse postComment = CommentResponse.from(savedComment);
