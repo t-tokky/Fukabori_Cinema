@@ -84,10 +84,13 @@ public class TheoryServiceImpl implements TheoryService {
     @Transactional 
     @Override
     public TheoryResponse createTheory(TheoryRequest request) {
-        String movieTitle = movieRepository.findById(request.movieId())
-                .orElseThrow().getTitle();
+        // TODO: 例外処理は差し替え
+        Movie movie = movieRepository.findById(request.movieId())
+                .orElseThrow(() -> new RuntimeException());
 
-        return TheoryResponse.from(theoryRepository.save(request.toEntity()), movieTitle, 0L);
+        Theory savedTheory = theoryRepository.save(request.toEntity());
+
+        return TheoryResponse.from(savedTheory, movie.getTitle(), 0L);
     }
 
     // いいねぇ数の増減処理

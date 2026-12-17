@@ -11,7 +11,7 @@ public record CommentResponse(
     String content,
     LocalDateTime createdAt
 ) {
-    public static CommentResponse form (Comment entity) {
+    public static CommentResponse from (Comment entity) {
         return new CommentResponse(
             entity.getId(),
             entity.getTheoryId(),

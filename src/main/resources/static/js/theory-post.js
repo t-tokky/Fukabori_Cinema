@@ -7,8 +7,6 @@ import { postTheory, searchMovies } from "./api.js";
 /** @typedef {import("./types.js").MovieResponse} MovieResponse */
 
 // #region 1. 状態・定数
-const DEFAULT_USERNAME = "ななし";
-
 const state = {
   /** @type {number | null} */
   selectedMovieId: null,
@@ -48,7 +46,7 @@ async function handleTheorySubmit(event) {
 
   const inputTheory = /** @type {TheoryRequest} */ ({
     title: titleElm.value.trim(),
-    username: usernameElm.value.trim() || DEFAULT_USERNAME,
+    username: usernameElm.value.trim() || "",
     movieId: state.selectedMovieId,
     content: contentElm.value.trim(),
     isSpoiler: isSpoilerElm.checked,

@@ -10,7 +10,6 @@ import { formatDateTime } from "./utility.js";
 /** @typedef {import("./types.js").CommentRequest} CommentRequest */
 
 // #region 1. 状態・定数
-const DEFAULT_COMMENT_USERNAME = "ななし";
 const FAVORITED_PREFIX = "favorited_theoryId_";
 
 const state = {
@@ -143,7 +142,7 @@ async function handleCommentSubmit(event) {
 
   const inputComment = /** @type {CommentRequest} */ ({
     theoryId: Number(state.theoryId),
-    username: usernameElm.value.trim() || DEFAULT_COMMENT_USERNAME,
+    username: usernameElm.value.trim() || "",
     content: contentElm.value.trim(),
   });
 
