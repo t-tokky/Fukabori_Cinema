@@ -1,0 +1,31 @@
+<div class="header-inner">
+  <div id="logo">
+    <a href="/index.html">
+      <img src="/etc/image/cameralogo.png" width="50" height="50" alt="ロゴ" />
+      <span>FUKABORI<br />CINEMA</span>
+    </a>
+  </div>
+
+  <nav>
+    <a href="/movie-list.html">作品一覧</a>
+
+    <!-- これは丸ごと差し替え  オートコンプリートとクリック時に画面遷移だけでいいかも -->
+    <form action="kekka.html" method="get" class="search-form">
+      <div class="search-area">
+        <input type="text" name="query" id="search-input" placeholder="作品名を入力" autocomplete="off" />
+
+        <ul id="search-suggestions" class="search-suggestions">
+          <li>アイアンマン</li>
+          <li>アイアンマン2</li>
+          <li>アイアンマン3</li>
+        </ul>
+      </div>
+
+      <button type="submit" style="background-color: rgba(5, 7, 102, 0.884); border-color: rgb(125, 125, 128); color: white">検索</button>
+    </form>
+    <!-- 丸ごと差し替え -->
+
+    <!-- クラス名は一括で変更する -->
+    <a class="toukou" href="/theory-post.html">考察を書く 📝</a>
+  </nav>
+</div>

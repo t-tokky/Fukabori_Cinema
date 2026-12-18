@@ -1,0 +1,270 @@
+
+/* ========================================
+基本設定
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    color: white;
+    text-align: center;
+    margin: 0;
+    min-height: 100vh;
+
+    /* 画面を縮小してもレイアウト幅を維持 */
+    min-width: 740px;
+
+    background-image: url("../img/cinema_screen02.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+/* ========================================
+タイトル
+======================================== */
+
+.page-heading {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    width: 710px;
+    min-width: 710px;
+
+    gap: 6px;
+    margin: 2% auto 10px;
+}
+
+/* 吹き出し */
+.heading-icon {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    display: block;
+}
+
+/* タイトルと説明文 */
+.heading-text {
+    width: 648px;
+    min-width: 648px;
+    flex: 0 0 648px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+}
+
+/* 最新の考察 */
+.heading-text h1 {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+
+    margin: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+/* 説明文 */
+.heading-text p {
+    color: white;
+    font-size: 18px;
+
+    margin: 0;
+    line-height: 1.4;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* ========================================
+見出しの文字サイズ固定
+======================================== */
+
+.heading-text h1 {
+    font-size: 20px !important;
+    white-space: nowrap;
+}
+
+.heading-text p {
+    font-size: 18px !important;
+    white-space: nowrap;
+}
+
+/* 吹き出しのサイズも固定 */
+.heading-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+
+
+/* ========================================
+投稿枠のサイズ
+======================================== */
+.discussion-list {
+    width: 710px;
+    min-width: 710px;
+    margin: 5px auto 30px;
+}
+
+
+/* ========================================
+投稿カード
+======================================== */
+
+.discussion-card {
+    background: #222b38;
+    border: 2px solid #858585;
+    border-radius: 23px;
+
+    padding: 8px 12px;
+    margin-bottom: 8px;
+
+    color: white;
+    text-align: left;
+}
+
+
+
+/* ========================================
+投稿内容のテキスト
+======================================== */
+
+.work-name {
+    color: #00bfff;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.post-date {
+    color: #cccccc;
+    margin: 0;
+    font-size: 18px;
+}
+
+.discussion-card h3 {
+    font-size: 20px;
+    margin: 0;
+}
+
+/* 考察本文 */
+.post-content {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    margin: 3px 0 0;
+    padding: 0;
+
+    /* 最大3行まで表示 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+
+    /* 高さは自動調整 */
+    height: auto;
+
+    /* 本文には区切り線を付けない */
+    border-bottom: none;
+}
+
+/* もっと見る */
+.more-link {
+    display: block;
+
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-top: 3px;
+    padding-bottom: 6px;
+
+    /* 区切り線はここだけ */
+    border-bottom: 2px solid white;
+    margin-bottom: 6px;
+}
+
+.more-link:hover {
+    color: white;
+    text-decoration: none;
+}
+
+/* ========================================
+投稿者・いいねボタン・コメント
+======================================== */
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-name {
+    color: #dddddd;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.like-button {
+    background: #243f70;
+    border: 1px solid #4169a8;
+    border-radius: 5px;
+
+    color: white;
+    font-weight: bold;
+
+    padding: 3px 10px;
+    cursor: pointer;
+}
+
+.like-count {
+    background: #315b9d;
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-weight: bold;
+}
+
+.comment-count {
+    font-size: 18px;
+    margin-right: 15px;
+    padding: 0px 3px;
+}
+
+/* もっと見る・コメントのリンク色を白にする　下線部なくす */
+.post-content a,
+.post-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+/* マウスを乗せても下線部を表示しないようにする */
+.post-content a:hover,
+.post-footer a:hover {
+    color: white;
+    text-decoration: none;
+}
+
+
+
+

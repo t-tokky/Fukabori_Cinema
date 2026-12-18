@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>考察詳細</title>
+
+    <!-- 考察詳細ページ専用CSS -->
+    <link rel="stylesheet" href="/CSS/kousatsu-detail.css" />
+  </head>
+
+  <body class="discussion-page">
+    <main class="discussion-container">
+      <!-- ① 考察本文 -->
+      <section class="discussion-detail" data-post-id="1001">
+        <div class="detail-header">
+          <a id="detail-movie-title" class="work-name" href=""> 『アイアンマン』 </a>
+
+          <span id="detail-spoiler-badge"></span>
+
+          <time id="detail-created-at" class="post-date" datetime=""> 2023.10.21 </time>
+        </div>
+
+        <h1 id="detail-theory-title" class="discussion-title">なぜトニースタークは「私がアイアンマンだ」と公に発表したのか？</h1>
+
+        <p id="detail-username" class="author-name">● 奥の大道</p>
+
+        <p id="detail-content" class="discussion-content">2023年現在になってなお、不朽の名作と言われるアイアンマン。 ですが、なぜトニースタークが自分で発表したのかについて 詳しく分析する人は少ないです。</p>
+
+        <div class="like-area">
+          <button type="button" id="detail-favorite-button" class="like-button" aria-pressed="false">👍 いいねぇ</button>
+
+          <span id="detail-favorite-count" class="like-count"> 300 </span>
+
+          <span id="detail-comment-count"></span>
+        </div>
+      </section>
+
+      <!-- ② コメント一覧 -->
+      <section class="comment-list">
+        <h2 class="section-title">コメント欄</h2>
+
+        <ol id="comment-list" class="comment-items"></ol>
+      </section>
+
+      <!-- コメント表示用テンプレート -->
+      <template id="comment-item-template">
+        <li class="comment-item">
+          <p class="comment-author">
+            <span class="comment-username"></span>
+          </p>
+
+          <time class="comment-created-at" datetime=""></time>
+
+          <p class="comment-text comment-content"></p>
+        </li>
+      </template>
+
+      <!-- ③ コメント投稿フォーム -->
+      <section class="comment-form">
+        <div class="form-heading">
+          <h2>コメントする</h2>
+
+          <p class="form-notice">
+            投稿後にコメントは削除できません。
+            <br />
+            内容は公序良俗に反しないものにしてください。
+          </p>
+        </div>
+
+        <form id="comment-form">
+          <div class="form-group">
+            <label for="comment-username-input"> ユーザー名 </label>
+
+            <input type="text" id="comment-username-input" maxlength="20" placeholder="名前を入力" />
+
+            <p id="comment-username-error" class="comment-error" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="comment-content-input"> コメント </label>
+
+            <textarea id="comment-content-input" maxlength="140" rows="4"></textarea>
+
+            <p id="comment-content-error" class="comment-error" role="alert"></p>
+          </div>
+
+          <button type="submit" class="submit-button">コメントを書く 📝</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/js/theory-detail.js"></script>
+  </body>
+</html>

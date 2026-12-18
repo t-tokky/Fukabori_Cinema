@@ -1,0 +1,85 @@
+
+/* ========================================
+   ページ全体・背景
+======================================== */
+
+.works-page {
+    margin: 0;
+    min-height: 100vh;
+    min-width: 900px;
+
+    color: white;
+    text-align: center;
+
+    background-image: url("../img/cinema_screen02.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ========================================
+   作品一覧全体
+======================================== */
+
+.works-container {
+    width: 900px;
+    margin: 0 auto;
+    position: relative;
+    left: 50px;
+
+}
+
+/* タイトル */
+
+
+.works-container h1 {
+    text-align: left;
+    font-size: 40px;
+    margin: 10px 0 15px 50px;
+}
+
+
+/* ========================================
+   作品リスト
+======================================== */
+
+.works-page ul.sample1 {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 各作品のボックス */
+
+.works-page ul.sample1 li {
+    width: 800px;
+    margin: 0 auto 8px;
+
+    font-size: 22px;
+    font-weight: bold;
+    text-align: left;
+
+    padding: 6px 12px;
+
+    color: white;
+    background: #222b38;
+
+    border: 3px solid #858585;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+/* 作品名リンク */
+
+.works-page ul.sample1 li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+}
+
+.works-page ul.sample1 li a:hover {
+    color: #0ba1d3;
+}

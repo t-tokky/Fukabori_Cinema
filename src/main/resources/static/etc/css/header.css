@@ -1,0 +1,206 @@
+
+/* ========================================
+   FUKABORI CINEMA ヘッダーCSS
+======================================== */
+
+
+/* ページ全体 */
+
+body {
+    background: #222A35;
+    margin: 0;
+}
+
+
+/* ========================================
+   ヘッダー背景
+======================================== */
+
+header {
+    background-image: url("../img/加工cinema_shop04.png");
+    background-size: auto 100px;
+    background-position: left top;
+    background-repeat: repeat-x;
+
+    width: 100%;
+    min-width: 1000px;
+    height: 100px;
+
+    position: relative;
+    box-sizing: border-box;
+
+    overflow: visible;
+    z-index: 10;
+}
+
+
+/* ヘッダー内部：画面幅いっぱい */
+
+.header-inner {
+    width: 100%;
+    min-width: 1000px;
+    height: 100px;
+
+    position: relative;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   左側：ロゴ・サイトタイトル
+======================================== */
+
+#logo {
+    position: absolute;
+    left: 30px;
+    top: 25px;
+}
+
+#logo img {
+    display: block;
+    width: 50px;
+    height: 50px;
+}
+
+
+/* サイトタイトル */
+
+.header-inner > a {
+    position: absolute;
+    left: 92px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.header-inner h1 {
+    color: white;
+    font-size: 20px;
+    line-height: 1.1;
+    margin: 0;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   右側：ナビゲーション
+======================================== */
+
+.header-inner nav {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    flex-wrap: nowrap;
+    width: max-content;
+}
+
+
+/* リンク共通 */
+
+header a {
+    color: white;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* 作品一覧 */
+
+.header-inner nav > a:not(.toukou) {
+    color: #ffffff;
+    font-weight: bold;
+    text-shadow: 0 0 10px #000000;
+}
+
+
+/* 考察を書くボタン */
+
+.header-inner .toukou {
+    color: white;
+    font-weight: 600;
+
+    background: linear-gradient(to bottom, #5042cf, #1a0f58);
+    border-radius: 5px;
+    padding: 8px 15px;
+}
+
+
+/* ========================================
+   検索フォーム
+======================================== */
+
+.header-inner .search-form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.header-inner .search-area {
+    position: relative;
+    width: 240px;
+}
+
+.header-inner .search-area input {
+    width: 100%;
+    height: 28px;
+
+    font-weight: 750;
+    background: #333F50;
+    color: white;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   検索候補
+======================================== */
+
+.header-inner .search-suggestions {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 98%;
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    background: #222b38;
+    border: 2px solid #858585;
+    border-radius: 5px;
+
+    z-index: 1000;
+}
+
+/* 検索欄にフォーカスしたとき表示 */
+
+.header-inner .search-area:focus-within .search-suggestions {
+    display: block;
+}
+
+/* 候補の表示 */
+
+.header-inner .search-suggestions li {
+    padding: 5px 10px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.header-inner .search-suggestions li:hover {
+    background: #3b4655;
+}
