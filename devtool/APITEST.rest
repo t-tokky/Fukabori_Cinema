@@ -1,5 +1,4 @@
 ### 考察を新規作成(POST)
-
 POST http://localhost:8080/api/theories
 Content-Type: application/json
 
@@ -12,7 +11,6 @@ Content-Type: application/json
 }
 
 ### コメントを新規作成(POST)
-
 POST http://localhost:8080/api/theories/1/comments
 Content-Type: application/json
 
@@ -23,9 +21,63 @@ Content-Type: application/json
 }
 
 ### いいねぇを送る(POST)
-
 POST http://localhost:8080/api/theories/1/favorite
 
 ### いいねぇを取り消す(DELETE)
-
 DELETE http://localhost:8080/api/theories/1/favorite
+
+### [201] 投稿者名が無記入でもデフォルト名が入る
+POST http://localhost:8080/api/theories
+Content-Type: application/json
+
+{
+    "title": "新規作成 考察タイトル",
+    "movieId": 1,
+    "content": "新規作成 考察内容、本文",
+    "isSpoiler": true
+}
+
+### [400] データサイズの制約
+POST http://localhost:8080/api/theories
+Content-Type: application/json
+
+{
+    "title": "新規作成 考察タイトル",
+    "username": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "movieId": 1,
+    "content": "新規作成 考察内容、本文",
+    "isSpoiler": true
+}
+
+### [400] コメント内容が空
+POST http://localhost:8080/api/theories/1/comments
+Content-Type: application/json
+
+{
+    "theoryId": 1,
+    "username": "テスト太郎",
+    "content": "   "
+}
+
+### [404] 存在しない考察IDを指定
+POST http://localhost:8080/api/theories/1/comments
+Content-Type: application/json
+
+{
+  "theoryId": 99999,
+  "username": "テスト太郎",
+  "content": "テストコメント"
+}
+
+### [500] データ型の不一致
+POST http://localhost:8080/api/theories/1/comments
+Content-Type: application/json
+
+{
+    "theoryId": "abc",
+    "username": "テスト太郎",
+    "content": "   "
+}
+
+### [404] 存在しない考察idへのいいねぇ
+POST http://localhost:8080/api/theories/99999/favorite

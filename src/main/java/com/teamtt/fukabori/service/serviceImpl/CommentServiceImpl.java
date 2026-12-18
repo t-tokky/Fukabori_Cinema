@@ -7,7 +7,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.teamtt.fukabori.entity.Comment;
+import com.teamtt.fukabori.exception.ResourceNotFoundException;
 import com.teamtt.fukabori.repository.CommentRepository;
+import com.teamtt.fukabori.repository.TheoryRepository;
 import com.teamtt.fukabori.repository.dto.request.CommentRequest;
 import com.teamtt.fukabori.repository.dto.response.CommentPostResponse;
 import com.teamtt.fukabori.repository.dto.response.CommentResponse;
@@ -23,12 +25,13 @@ public class CommentServiceImpl implements CommentService{
     private static final Sort sort = Sort.by(Sort.Direction.ASC, Comment::getCreatedAt, Comment::getId);
 
     private final CommentRepository commentRepository;
+    private final TheoryRepository theoryRepository;
 
     @Override 
     public CommentResponseList getCommentList(Integer theoryId) {
         List<Comment> commentList = commentRepository.findByTheoryId(theoryId, sort);
         List<CommentResponse> dtoList = commentList.stream()
-                .map(comment -> CommentResponse.form(comment))
+                .map(comment -> CommentResponse.from(comment))
                 .toList();
         return new CommentResponseList(dtoList);
     }
@@ -36,8 +39,14 @@ public class CommentServiceImpl implements CommentService{
     @Transactional 
     @Override 
     public CommentPostResponse createComment(CommentRequest request) {
-        CommentResponse postComment = CommentResponse.form(commentRepository.save(request.toEntity()));
+        if (!theoryRepository.existsById(request.theoryId())) {
+            throw ResourceNotFoundException.of("考察", request.theoryId());
+        }
+
+        Comment savedComment = commentRepository.save(request.toEntity());
+        CommentResponse postComment = CommentResponse.from(savedComment);
         Long commentCount = commentRepository.countByTheoryId(request.theoryId());
+
         return new CommentPostResponse(postComment, commentCount);
     }
 }

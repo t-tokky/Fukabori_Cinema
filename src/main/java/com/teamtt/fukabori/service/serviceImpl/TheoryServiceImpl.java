@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.teamtt.fukabori.entity.Movie;
 import com.teamtt.fukabori.entity.Theory;
+import com.teamtt.fukabori.exception.ResourceNotFoundException;
 import com.teamtt.fukabori.repository.CommentRepository;
 import com.teamtt.fukabori.repository.CommentRepository.TheoryCommentCount;
 import com.teamtt.fukabori.repository.MovieRepository;
@@ -37,12 +38,12 @@ public class TheoryServiceImpl implements TheoryService {
         List<Theory> theoryList;
         String movieTitle = null;
 
-        // TODO: movieIdが不正な値だった場合の例外処理を追加する
         if (movieId == null) {
             theoryList = theoryRepository.findAll(DEFAULT_SORT);
         } else {
             movieTitle = movieRepository.findById(movieId)
-                    .orElseThrow(() -> new RuntimeException()).getTitle();
+                    .orElseThrow(() -> ResourceNotFoundException.of("映画", movieId))
+                    .getTitle();
             theoryList = theoryRepository.findByMovieId(movieId, DEFAULT_SORT);
         }
 
@@ -72,10 +73,11 @@ public class TheoryServiceImpl implements TheoryService {
     @Override 
     public TheoryResponse getTheory(Integer id) {
         Theory theory = theoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException());  // TODO: 今後カスタム例外で処理
+                .orElseThrow(() -> ResourceNotFoundException.of("考察", id));
         
         String movieTitle = movieRepository.findById(theory.getMovieId())
-                .orElseThrow().getTitle();
+                .orElseThrow(() -> ResourceNotFoundException.of("映画", theory.getMovieId()))
+                .getTitle();
         
         return TheoryResponse.from(theory, movieTitle, commentRepository.countByTheoryId(id));
     }
@@ -84,10 +86,12 @@ public class TheoryServiceImpl implements TheoryService {
     @Transactional 
     @Override
     public TheoryResponse createTheory(TheoryRequest request) {
-        String movieTitle = movieRepository.findById(request.movieId())
-                .orElseThrow().getTitle();
+        Movie movie = movieRepository.findById(request.movieId())
+                .orElseThrow(() -> ResourceNotFoundException.of("映画", request.movieId()));
 
-        return TheoryResponse.from(theoryRepository.save(request.toEntity()), movieTitle, 0L);
+        Theory savedTheory = theoryRepository.save(request.toEntity());
+
+        return TheoryResponse.from(savedTheory, movie.getTitle(), 0L);
     }
 
     // いいねぇ数の増減処理
@@ -98,13 +102,12 @@ public class TheoryServiceImpl implements TheoryService {
         // favoの追加処理
         int updated = theoryRepository.incrementFavorite(id);
         if (updated == 0) {  // 更新したレコードが0件なら例外を返す
-            // TODO[例外処理]: カスタム例外に差し替える
-            throw new IllegalArgumentException();
+            throw ResourceNotFoundException.of("考察", id);
         }
 
         // 更新されたfavo数を返す(画面表示用)
         return theoryRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException())
+                .orElseThrow(() -> ResourceNotFoundException.of("考察", id))
                 .getFavoriteCount();
     }
 
@@ -113,12 +116,11 @@ public class TheoryServiceImpl implements TheoryService {
     public int decrementFavorite(Integer id) {
         int updated = theoryRepository.decrementFavorite(id);
         if (updated == 0) {
-            // TODO[例外処理]: カスタム例外に差し替える
-            throw new IllegalArgumentException();
+            throw ResourceNotFoundException.of("考察", id);
         }
 
         return theoryRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException())
+                .orElseThrow(() -> ResourceNotFoundException.of("考察", id))
                 .getFavoriteCount();
     }
 

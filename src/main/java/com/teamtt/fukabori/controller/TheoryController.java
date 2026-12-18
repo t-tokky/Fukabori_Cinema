@@ -16,6 +16,7 @@ import com.teamtt.fukabori.repository.dto.response.TheoryResponse;
 import com.teamtt.fukabori.repository.dto.response.TheoryResponseList;
 import com.teamtt.fukabori.service.TheoryService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 
@@ -41,7 +42,7 @@ public class TheoryController {
     
     @PostMapping
     @ResponseStatus (HttpStatus.CREATED)
-    public TheoryResponse createTheory(@RequestBody TheoryRequest request) {
+    public TheoryResponse createTheory(@Valid @RequestBody TheoryRequest request) {
         return theoryService.createTheory(request);
     }
     

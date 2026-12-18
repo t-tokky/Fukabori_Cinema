@@ -29,7 +29,7 @@ public class Theory {
     private String content;
     // 初期値を設定(JPAではDEFAULT指定が効かないらしい)
     private Integer favoriteCount = 0;
-    private boolean isSpoiler;
+    private Boolean isSpoiler;
     private LocalDateTime createdAt;
 
     // insertのタイミングで処理を行うためのアノテーション

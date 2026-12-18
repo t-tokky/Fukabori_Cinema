@@ -26,7 +26,7 @@ public record TheoryResponse(
             entity.getContent(),
             entity.getFavoriteCount(),
             commentCount,
-            entity.isSpoiler(),
+            entity.getIsSpoiler(),
             entity.getCreatedAt()
         );
     }

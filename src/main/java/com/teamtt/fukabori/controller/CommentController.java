@@ -14,6 +14,7 @@ import com.teamtt.fukabori.repository.dto.response.CommentPostResponse;
 import com.teamtt.fukabori.repository.dto.response.CommentResponseList;
 import com.teamtt.fukabori.service.CommentService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 
@@ -33,7 +34,7 @@ public class CommentController {
 
     @PostMapping
     @ResponseStatus (HttpStatus.CREATED)
-    public CommentPostResponse createComment(@RequestBody CommentRequest request) {
+    public CommentPostResponse createComment(@Valid @RequestBody CommentRequest request) {
         return commentService.createComment(request);
     }
     
