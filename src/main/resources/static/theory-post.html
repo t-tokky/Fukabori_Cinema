@@ -3,15 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="js/theory-post.js"></script>
     <title>考察を書く - Fukabori Cinema</title>
   </head>
   <body>
-    <!-- 共通ヘッダー枠 -->
     <header id="site-header"></header>
 
     <!-- ページ固有コンテンツ -->
     <main>
-      <h2 id="page-title">考察を書く</h2>
+      <h1 id="page-title">考察を書く</h1>
       <form id="theory-post">
         <div id="movie-search-wrapper" class="form-group movie-autocomplete">
           <label for="movie-title">作品名</label>
@@ -48,10 +49,6 @@
       </form>
     </main>
 
-    <!-- 共通ヘッダー枠 -->
     <footer id="site-footer"></footer>
-
-    <!-- ページに対応するjs -->
-    <script type="module" src="js/theory-post.js"></script>
   </body>
 </html>

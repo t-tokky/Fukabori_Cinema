@@ -125,8 +125,8 @@ function handleMovieTitleInput(event) {
   state.selectedMovieId = null;
   clearSearchTimer();
 
-  const query = inputElm.value;
-  if (query.trim() === "") {
+  const query = inputElm.value.trim();
+  if (query === "") {
     clearMovieSuggestions();
     return;
   }
@@ -175,7 +175,7 @@ function selectMovie(movie) {
   state.selectedMovieId = movie.id;
   const inputElm = /** @type {HTMLInputElement} */ (document.getElementById("movie-title"));
   inputElm.value = movie.title;
-  console.log(state.selectedMovieId);
+
   clearMovieSuggestions();
 }
 
