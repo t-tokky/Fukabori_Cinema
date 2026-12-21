@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>考察投稿</title>
+    <link rel="stylesheet" href="/CSS/post.css" />
+  </head>
+
+  <body class="post-page">
+    <main class="post-window">
+      <!-- トップ画面に戻るボタン -->
+      <a href="index.html" class="post-close">×</a>
+      <!-- タイトル・注意書き -->
+      <div class="post-header">
+        <h1>考察を書く 📝</h1>
+
+        <p class="post-warning">
+          投稿後の削除は問い合わせでしか実行ができません。<br />
+          文章の誤字・脱字・言葉遣いを十分確認してから投稿してください。
+        </p>
+      </div>
+
+      <!-- 投稿フォーム -->
+      <form action="kanryo.html" method="post" class="post-form">
+        <div class="post-field">
+          <label for="sakuhin">作品名</label>
+          <input type="text" id="sakuhin" name="sakuhin" required />
+        </div>
+
+        <div class="post-row">
+          <div class="post-field">
+            <label for="title">考察タイトル</label>
+            <input type="text" id="title" name="title" required />
+          </div>
+
+          <div class="post-field">
+            <label for="username">ユーザー名</label>
+            <input type="text" id="username" name="username" required />
+          </div>
+        </div>
+
+        <div class="post-field">
+          <label for="content">考察内容</label>
+          <textarea id="content" name="content" required></textarea>
+        </div>
+
+        <!-- 投稿ボタン・エラー表示 -->
+        <div class="post-bottom">
+          <p class="post-error"></p>
+
+          <button type="submit" class="post-submit">考察投稿📝</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

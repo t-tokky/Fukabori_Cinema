@@ -1,0 +1,76 @@
+footer {
+    color: white;
+    position: fixed;
+    bottom: 0;
+    height: 20%;
+    width: 100%;
+    background-color: #333F50;
+    text-align: center;
+    padding: 20px 0;
+}
+
+    a{  font-weight: 750;
+        color: rgb(228, 228, 228); /* リンクの文字色を赤にする */
+        text-decoration: none; /* 下線を消す場合 */
+        
+    }
+body {
+    padding-bottom: 30px; /* フッターの高さ分を確保 */   
+
+}
+
+t{
+    font-size: 40px;
+}
+
+
+/* ロゴ */
+.footer-logo {
+    font-size: 40px;
+}
+
+/* リンク一覧 */
+footer ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+footer li {
+    display: inline;
+}
+
+/* リンク共通 */
+footer a {
+    font-weight: 750;
+    color: rgb(228, 228, 228);
+    text-decoration: none;
+}
+
+body {
+    padding-bottom: 30px;
+}
+/*
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ヘッダー</title>
+    <link rel="stylesheet" href="CSS/header.css">
+</head>
+<body>
+    <h1>FUKABORI CINEMA</h1>
+    <ul>
+        <li><a href="#">作品一覧</a></li>
+        <li><a href="#">ヘルプ</a></li>
+        <li><a href="#">問い合わせ先</a></li>
+        <li><a href="#">利用規約</a></li>
+    </ul>
+</body>
+</html>
+*/

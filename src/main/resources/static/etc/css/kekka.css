@@ -1,0 +1,81 @@
+
+/* ========================================
+検索結果ページ専用設定
+======================================== */
+
+/* ページタイトル */
+.search-results-heading {
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+検索結果ページ：本文ともっと見る
+======================================== */
+
+/* 考察本文 */
+
+/* 考察本文 */
+.discussion-card .post-content {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    margin: 3px 0 0;
+    padding: 0;
+
+    /* 最大3行まで表示 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+
+    /* 高さを固定しない */
+    height: auto;
+}
+
+
+/* もっと見る */
+
+/* 考察本文 */
+.discussion-card .post-content {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    margin: 3px 0 0;
+    padding: 0;
+
+    /* 最大3行まで表示 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+
+    height: auto;
+
+    /* 本文には区切り線を付けない */
+    border-bottom: none;
+}
+
+/* もっと見る */
+.discussion-card .more-link {
+    display: block;
+
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+
+    margin-top: 3px;
+    padding-bottom: 6px;
+
+    /* 区切り線はここだけ */
+    border-bottom: 2px solid white;
+    margin-bottom: 6px;
+}
+
+.discussion-card .more-link:hover {
+    color: white;
+    text-decoration: none;
+}

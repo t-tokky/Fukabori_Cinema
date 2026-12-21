@@ -3,16 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/theory-list.js"></script>
     <title>考察一覧</title>
   </head>
   <body>
-    <!-- 共通ヘッダー枠 -->
     <header id="site-header"></header>
 
     <!-- ページ固有コンテンツ -->
     <main>
       <!-- タイトル名を動的に変更する -->
-      <h2 id="page-title"></h2>
+      <h1 id="page-title"></h1>
       <p id="overview">映画の考察や疑問・気になるテーマを自由に語り合いましょう！</p>
 
       <div class="filter-controls">
@@ -36,7 +37,6 @@
             <option value="comment">コメント数順</option>
           </select>
         </div>
-
       </div>
 
       <nav class="pagination"></nav>
@@ -52,9 +52,9 @@
             <a class="movie-link" href=""></a>
             <span class="spoiler-badge"></span>
             <time class="created-at" datetime=""></time>
-            <h3 class="theory-title">
+            <h2 class="theory-title">
               <a class="theory-link" href=""></a>
-            </h3>
+            </h2>
             <p class="theory-excerpt"></p>
             <span class="username"></span>
             <span class="favorite-count"></span>
@@ -64,10 +64,6 @@
       </template>
     </main>
 
-    <!-- 共通ヘッダー枠 -->
     <footer id="site-footer"></footer>
-
-    <!-- ページに対応するjs -->
-    <script type="module" src="/js/theory-list.js"></script>
   </body>
 </html>

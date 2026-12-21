@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FUKABORI CINEMA</title>
+    <link rel="stylesheet" href="/CSS/header.css" />
+  </head>
+  <body>
+    <header th:fragment="header">
+      <div class="header-inner">
+        <div id="logo">
+          <a href="index.html">
+            <img src="/img/cameralogo.png" width="50" height="50" alt="ロゴ" />
+          </a>
+        </div>
+
+        <a href="index.html">
+          <h1>FUKABORI<br />CINEMA</h1>
+        </a>
+
+        <nav>
+          <a href="list.html">作品一覧</a>
+
+          <form action="kekka.html" method="get" class="search-form">
+            <div class="search-area">
+              <input type="text" name="query" id="search-input" placeholder="作品名を入力" autocomplete="off" />
+
+              <ul id="search-suggestions" class="search-suggestions">
+                <li>アイアンマン</li>
+                <li>アイアンマン2</li>
+                <li>アイアンマン3</li>
+              </ul>
+            </div>
+
+            <button type="submit" style="background-color: rgba(5, 7, 102, 0.884); border-color: rgb(125, 125, 128); color: white">検索</button>
+          </form>
+
+          <a class="toukou" href="toukou.html">考察を書く 📝</a>
+        </nav>
+      </div>
+    </header>
+  </body>
+</html>

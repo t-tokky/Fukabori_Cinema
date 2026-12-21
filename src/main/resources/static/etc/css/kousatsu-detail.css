@@ -1,0 +1,410 @@
+
+/* ========================================
+   考察詳細ページ専用CSS
+======================================== */
+
+
+/* ページ全体 */
+
+.discussion-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    color: #ffffff;
+    font-family: "Noto Sans JP", sans-serif;
+
+    background-image: url("../img/cinema_screen02.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* ページの表示幅 */
+
+.discussion-container {
+    width: 90%;
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 8px 0 30px;
+
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   考察本文
+======================================== */
+
+.discussion-detail {
+    background: #222b38;
+    border: 3px solid #858585;
+    border-radius: 30px;
+
+    padding: 12px 18px;
+    margin-bottom: 10px;
+
+    box-sizing: border-box;
+    text-align: left;
+}
+
+
+/* 作品名・投稿日・ネタバレ表示 */
+
+.discussion-detail .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.discussion-detail .work-name {
+    color: #00bfff;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* 投稿日を右端に配置 */
+.discussion-detail .post-date {
+    color: #cccccc;
+    font-size: 18px;
+    margin-left: auto;
+    margin-right: 0;
+    text-align: right;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ネタバレ表示 */
+.discussion-detail #detail-spoiler-badge {
+    order: 1;
+}
+
+/* 考察タイトル */
+
+.discussion-detail .discussion-title {
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 0 0 5px;
+}
+
+
+/* 投稿者名 */
+
+.discussion-detail .author-name {
+    text-align: right;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+
+/* 考察本文 */
+
+.discussion-detail .discussion-content {
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 5px 0;
+}
+
+.discussion-detail .discussion-content p {
+    margin: 5px 0;
+}
+
+
+/* ========================================
+   いいねボタン
+======================================== */
+
+.discussion-detail .like-area {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 20px 0 30px;
+}
+
+.discussion-detail .like-button {
+    background: #243f70;
+    border: 1px solid #4169a8;
+    border-radius: 14px;
+
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+
+    padding: 3px 15px;
+    cursor: pointer;
+
+    transition: background 0.2s, border-color 0.2s;
+}
+
+/* マウス操作・クリック時 */
+
+.discussion-detail .like-button:hover {
+    background: #315b9d;
+}
+
+.discussion-detail .like-button:active {
+    background: #0c527a;
+}
+
+/* いいね済み */
+
+.discussion-detail .like-button.is-liked {
+    background: #1476a8;
+    border-color: #35c5ff;
+    color: #ffffff;
+}
+
+/* キーボード操作時 */
+
+.discussion-detail .like-button:focus-visible {
+    outline: 2px solid #00bfff;
+    outline-offset: 3px;
+}
+
+/* いいね数 */
+
+.discussion-detail .like-count {
+    display: inline-block;
+    background: #315b9d;
+    color: white;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    border-radius: 4px;
+    padding: 3px 12px;
+}
+
+
+/* ========================================
+   コメント一覧
+======================================== */
+
+.comment-list {
+    background: #222b38;
+    border: 3px solid #858585;
+    border-radius: 25px;
+
+    padding: 10px 16px;
+    margin-bottom: 10px;
+
+    box-sizing: border-box;
+    text-align: left;
+}
+
+/* コメント欄タイトル */
+
+.comment-list .section-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 0 3px;
+}
+
+/* コメント一覧の配置 */
+
+.comment-list .comment-items {
+    padding-left: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.comment-list .comment-item {
+    margin-bottom: 5px;
+}
+
+/* コメント投稿者・本文 */
+
+.comment-list .comment-author,
+.comment-list .comment-text {
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.comment-list .comment-author {
+    font-size: 21px;
+}
+
+.comment-list .comment-text {
+    font-size: 20px;
+}
+
+
+/* ========================================
+   コメント投稿フォーム
+======================================== */
+
+.comment-form {
+    background: #222b38;
+    border: 3px solid #858585;
+    border-radius: 50px;
+
+    padding: 15px 18px 25px;
+
+    box-sizing: border-box;
+    text-align: left;
+}
+
+/* フォームタイトル・注意書き */
+
+.comment-form .form-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.comment-form .form-heading h2 {
+    font-size: 22px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.comment-form .form-notice {
+    color: red;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* 入力項目 */
+
+.comment-form .form-group {
+    margin-bottom: 5px;
+}
+
+.comment-form label {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+/* ユーザー名入力欄 */
+
+.comment-form input {
+    display: block;
+    width: 100%;
+    height: 30px;
+
+    background: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 6px;
+
+    padding: 3px 8px;
+    font-size: 17px;
+
+    box-sizing: border-box;
+}
+
+/* コメント入力欄 */
+
+.comment-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 80px;
+
+    background: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 15px;
+
+    padding: 8px;
+    font-size: 17px;
+
+    resize: none;
+    box-sizing: border-box;
+}
+
+
+/* コメント投稿ボタン */
+
+.comment-form .submit-button {
+    display: inline-block;
+
+    margin: 5px 0 0 10px;
+    padding: 8px 15px;
+
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #3c31cf, #110747);
+    border: none;
+
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.comment-form .submit-button:hover {
+    opacity: 0.85;
+}
+
+
+/* ========================================
+   JavaScript連携用の追加設定
+======================================== */
+
+/* ネタバレ表示 */
+.discussion-detail #detail-spoiler-badge {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.discussion-detail #detail-spoiler-badge.is-spoiler {
+    color: #ffffff;
+    background: #b52b35;
+}
+
+.discussion-detail #detail-spoiler-badge.no-spoiler {
+    color: #ffffff;
+    background: #397b58;
+}
+
+/* コメント数 */
+.discussion-detail #detail-comment-count {
+    color: #ffffff;
+    background: #315b9d;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* コメント数が空の場合は非表示 */
+.discussion-detail #detail-comment-count:empty {
+    display: none;
+}
+
+/* コメント投稿者名 */
+.comment-list .comment-username {
+    font-weight: bold;
+}
+
+/* コメント投稿日時 */
+.comment-list .comment-created-at {
+    display: block;
+    color: #cccccc;
+    font-size: 13px;
+    margin: 2px 0 4px;
+}
+
+/* コメント入力エラー */
+.comment-form .comment-error {
+    color: #ff7777;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 3px 5px 0;
+    min-height: 1.2em;
+}
