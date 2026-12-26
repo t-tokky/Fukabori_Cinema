@@ -61,8 +61,13 @@ async function handleTheorySubmit(event) {
   if (validatedResult.hasError) return;
 
   try {
-    await postTheory(inputTheory);
-    window.location.href = "../post-success.html";
+    const response = await postTheory(inputTheory);
+    // 投稿完了画面に遷移後に考察へのリンク生成をするためにパラメータを持たせておく
+    const params = new URLSearchParams({
+      theoryId: String(response.id),
+      movieId: String(response.movieId)
+    });
+    window.location.replace(`../post-complete.html?${params.toString()}`);
   } catch (error) {
     console.error(error);
   }

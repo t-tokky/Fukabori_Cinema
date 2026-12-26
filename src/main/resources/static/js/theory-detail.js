@@ -33,12 +33,12 @@ async function init() {
 
     const detail = await getTheoryDetail(state.theoryId);
     renderDetail(detail);
+    updatePageTitle(detail);
 
     const commentListResponse = await getCommentList(state.theoryId);
     renderCommentList(commentListResponse.commentList);
 
     setupCommentForm();
-
     setupFavoButton();
   } catch (error) {
     console.log("initエラー", error);
@@ -233,5 +233,14 @@ function renderFavorite(favoriteCount) {
 }
 
 // #endregion
+
+// #region 7. ページタイトル
+/**
+ * @param {TheoryResponse} theory
+ */
+function updatePageTitle(theory) {
+  const pageTitle = theory.title;
+  document.title = `${pageTitle} - Fukabori Cinema`;
+}
 
 document.addEventListener("DOMContentLoaded", init);
