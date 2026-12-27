@@ -1,12 +1,12 @@
 // @ts-check
 
 import { getTheoryList } from "./api.js";
-import { formatDateTime } from "./utility.js";
+import { renderTheoryList } from "./render-theory.js";
 
 /** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
 /** @typedef {import("./types.js").TheoryResponseList} TheoryResponseList */
 
-// #region 1. 状態・定数
+// #region 1. 状態・定数・DOM
 // 開発時の確認のため2とした(本番では10を想定)
 const ITEMS_PER_PAGE = 2;
 const state = {
@@ -16,6 +16,8 @@ const state = {
   sortBy: "newest",
   currentPage: 1,
 };
+const theoryListElm = /** @type {HTMLElement} */ (document.getElementById("theory-list"));
+const template = /** @type {HTMLTemplateElement} */ (document.getElementById("theory-item-template"));
 // #endregion
 
 // #region 2. init / updateView
@@ -39,7 +41,7 @@ function updateView() {
   const sorted = sortTheoryList(filtered, state.sortBy);
   const pageItems = sliceTheoryListByPage(sorted, state.currentPage);
 
-  renderTheoryList(pageItems);
+  renderTheoryList(pageItems, theoryListElm, template);
   renderPagination(sorted.length, state.currentPage);
 }
 // #endregion
@@ -107,63 +109,6 @@ function sliceTheoryListByPage(theoryList, currentPage) {
 // #endregion
 
 // #region 4. 画面描画
-/**
- * 考察一つのアイテムを作成
- * @param {TheoryResponse} theory
- * @returns {DocumentFragment}
- */
-function createTheoryItem(theory) {
-  const template = /** @type {HTMLTemplateElement} */ (document.getElementById("theory-item-template"));
-  const clone = /** @type {DocumentFragment} */ (template.content.cloneNode(true));
-
-  const movieLinkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".movie-link"));
-  movieLinkElm.textContent = theory.movieTitle;
-  movieLinkElm.href = `/theory-list.html?movieId=${theory.movieId}`;
-
-  const spoilerBadgeElm = /** @type {HTMLSpanElement} */ (clone.querySelector(".spoiler-badge"));
-  spoilerBadgeElm.textContent = theory.isSpoiler ? "ネタバレあり" : "ネタバレなし";
-  spoilerBadgeElm.classList.add(theory.isSpoiler ? "is-spoiler" : "no-spoiler");
-
-  const createdAtElm = /** @type {HTMLTimeElement} */ (clone.querySelector(".created-at"));
-  createdAtElm.dateTime = theory.createdAt; // ユーザーには表示されない
-  createdAtElm.textContent = formatDateTime(theory.createdAt);
-
-  const theoryLinkElm = /** @type {HTMLAnchorElement} */ (clone.querySelector(".theory-link"));
-  theoryLinkElm.textContent = theory.title;
-  theoryLinkElm.href = `/theory-detail.html?theoryId=${theory.id}`;
-
-  const theoryExcerptElm = /** @type {HTMLParagraphElement} */ (clone.querySelector(".theory-excerpt"));
-  theoryExcerptElm.textContent = theory.content;
-
-  const usernameElm = /** @type {HTMLSpanElement} */ (clone.querySelector(".username"));
-  usernameElm.textContent = theory.username;
-
-  const favoriteCountElm = /** @type {HTMLSpanElement} */ (clone.querySelector(".favorite-count"));
-  favoriteCountElm.textContent = `${theory.favoriteCount}`;
-
-  const commentCountElm = /** @type {HTMLSpanElement} */ (clone.querySelector(".comment-count"));
-  commentCountElm.textContent = `${theory.commentCount}`;
-
-  return clone;
-}
-
-/**
- * 考察アイテムを並べていく
- * @param {TheoryResponse[]} theoryList
- * @returns {void}
- */
-function renderTheoryList(theoryList) {
-  const theoryListElm = /** @type {HTMLElement} */ (document.getElementById("theory-list"));
-  const fragment = document.createDocumentFragment();
-
-  theoryList.forEach((theory) => {
-    const item = createTheoryItem(theory);
-    fragment.appendChild(item);
-  });
-
-  theoryListElm.replaceChildren(fragment);
-}
-
 /**
  * タブとページ内のタイトルを更新する
  * @param {string | null} movieTitle

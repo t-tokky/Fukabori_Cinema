@@ -5,16 +5,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fukabori Cinema</title>
     <script type="module" src="/js/layout.js"></script>
+    <script type="module" src="/js/index.js"></script>
     <script type="module" src="./js/dev.js"></script>
   </head>
   <body>
     <header id="site-header"></header>
 
     <main>
-      <h1>トップページ</h1>
-      <a href="movie-list.html">映画一覧</a>
-      <a href="theory-list.html">考察一覧</a>
-      <a href="theory-post.html">考察投稿</a>
+      <section>
+        <h1>FUKABORI CINEMA とは？</h1>
+        <p>このサイトは、あの作品の裏テーマやキャラクターの心情など、映画の考察を見る・書くことができるサイトです。</p>
+        <p>考察に対して共感を示したりコメントを投稿したりして、より深く作品を深堀することができます。</p>
+      </section>
+
+      <section>
+        <h2>最新の考察（ネタバレなし）</h2>
+        <ul id="theory-list"></ul>
+      </section>
+
+      <section>
+        <!-- 今後投稿の多さやランダム性など、ルールを決める -->
+        <h2>映画リスト</h2>
+        <ul id="movie-list"></ul>
+      </section>
+
+      <section>
+        <h2>使い方</h2>
+        <div>
+          <div>
+            <h3>考察を投稿する</h3>
+            <ol>
+              <li><a href="theory-post.html">考察投稿ページ</a>へ行く</li>
+              <li>作品名、考察タイトル、名前、考察内容を入力し投稿する</li>
+              <li>投稿完了！</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3>考察を見る</h3>
+            <ol>
+              <li><a href="theory-list.html">考察一覧ページ</a>へ行く</li>
+              <li>気になる考察をクリック</li>
+              <li>考察を読んで共感したら「いいねぇ」</li>
+              <li>コメントをして考察を深めることもできます</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <div>
+        <ul>
+          <li><a href="theory-post.html">考察を書く</a></li>
+          <li><a href="theory-list.html">考察一覧を見る</a></li>
+          <li><a href="movie-list.html">映画一覧を見る</a></li>
+        </ul>
+      </div>
+
+      <template id="theory-item-template">
+        <li>
+          <article class="theory-item">
+            <a class="movie-link" href=""></a>
+            <span class="spoiler-badge"></span>
+            <time class="created-at" datetime=""></time>
+            <h2 class="theory-title">
+              <a class="theory-link" href=""></a>
+            </h2>
+            <p class="theory-excerpt"></p>
+            <span class="username"></span>
+            <span class="favorite-count"></span>
+            <span class="comment-count"></span>
+          </article>
+        </li>
+      </template>
     </main>
 
     <footer id="site-footer"></footer>
