@@ -15,12 +15,12 @@ import com.teamtt.fukabori.service.MovieService;
 import lombok.RequiredArgsConstructor;
 
 @Service
-@RequiredArgsConstructor 
+@RequiredArgsConstructor
 public class MovieServiceImpl implements MovieService{
-    
+
     private final MovieRepository movieRepository;
 
-    @Override 
+    @Override
     public MovieResponseList getMovieList() {
         // Directionはソート方法を一つのカラムに限定する場合に使う  複数ならSort.Order.xxxを使う
         // 型安全に行くならEntity::getフィールド で指定
@@ -32,7 +32,7 @@ public class MovieServiceImpl implements MovieService{
         return new MovieResponseList(dtoList);
     }
 
-    @Override 
+    @Override
     public MovieResponseList searchMovieList(String query) {
         if (query == null || query.isBlank()) {
             return new MovieResponseList(new ArrayList<MovieResponse>());
