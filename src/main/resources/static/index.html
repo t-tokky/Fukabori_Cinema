@@ -20,12 +20,14 @@
 
       <section>
         <h2>最新の考察（ネタバレなし）</h2>
+        <p id="theory-error" hidden></p>
         <ul id="theory-list"></ul>
       </section>
 
       <section>
         <!-- 今後投稿の多さやランダム性など、ルールを決める -->
         <h2>映画リスト</h2>
+        <p id="movie-error" hidden></p>
         <ul id="movie-list"></ul>
       </section>
 
@@ -75,6 +77,12 @@
             <span class="favorite-count"></span>
             <span class="comment-count"></span>
           </article>
+        </li>
+      </template>
+
+      <template id="movie-item-template">
+        <li class="movie-item">
+          <a class="theory-list-link" href=""></a>
         </li>
       </template>
     </main>

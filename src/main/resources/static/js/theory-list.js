@@ -16,7 +16,7 @@ const state = {
   sortBy: "newest",
   currentPage: 1,
 };
-const theoryListElm = /** @type {HTMLElement} */ (document.getElementById("theory-list"));
+const theoryListElm = /** @type {HTMLUListElement} */ (document.getElementById("theory-list"));
 const template = /** @type {HTMLTemplateElement} */ (document.getElementById("theory-item-template"));
 // #endregion
 
