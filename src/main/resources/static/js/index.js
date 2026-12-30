@@ -1,13 +1,14 @@
 // @ts-check
 
-import { getMovieList, getTheoryList } from "./api.js";
-import { renderMovieList } from "./render-movie.js";
-import { renderTheoryList } from "./render-theory.js";
+import { getMovieList, getTheoryList } from "./common/api.js";
+import { showErrorMessage } from "./common/error.js";
+import { renderMovieList } from "./common/render-movie.js";
+import { renderTheoryList } from "./common/render-theory.js";
 
-/** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
-/** @typedef {import("./types.js").TheoryResponseList} TheoryResponseList */
-/** @typedef {import("./types.js").MovieResponse} MovieResponse */
-/** @typedef {import("./types.js").MovieResponseList} MovieResponseList */
+/** @typedef {import("./common/types.js").TheoryResponse} TheoryResponse */
+/** @typedef {import("./common/types.js").TheoryResponseList} TheoryResponseList */
+/** @typedef {import("./common/types.js").MovieResponse} MovieResponse */
+/** @typedef {import("./common/types.js").MovieResponseList} MovieResponseList */
 
 const theoryListElm = /** @type {HTMLUListElement} */ (document.getElementById("theory-list"));
 const theoryTemplateElm = /** @type {HTMLTemplateElement} */ (document.getElementById("theory-item-template"));
@@ -68,16 +69,6 @@ async function loadFeaturedMovieList() {
   } catch (error) {
     showErrorMessage(movieErrorElm, "映画リストの読み込みに失敗しました。時間をおいて再度お試しください。");
   }
-}
-
-/**
- * エラーメッセージを表示する
- * @param {HTMLElement} errorElm
- * @param {string} message
- */
-function showErrorMessage(errorElm, message) {
-  errorElm.textContent = message;
-  errorElm.hidden = false;
 }
 
 document.addEventListener("DOMContentLoaded", init);

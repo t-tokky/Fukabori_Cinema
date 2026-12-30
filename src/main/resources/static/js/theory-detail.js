@@ -1,13 +1,13 @@
 // @ts-check
 
-import { decrementFavorite, getCommentList, getTheoryDetail, incrementFavorite, postComment } from "./api.js";
-import { formatDateTime } from "./utility.js";
+import { decrementFavorite, getCommentList, getTheoryDetail, incrementFavorite, postComment } from "./common/api.js";
+import { formatDateTime } from "./common/utility.js";
 
-/** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
-/** @typedef {import("./types.js").CommentResponse} CommentResponse */
-/** @typedef {import("./types.js").CommentPostResponse} CommentPostResponse */
-/** @typedef {import("./types.js").CommentResponseList} CommentResponseList */
-/** @typedef {import("./types.js").CommentRequest} CommentRequest */
+/** @typedef {import("./common/types.js").TheoryResponse} TheoryResponse */
+/** @typedef {import("./common/types.js").CommentResponse} CommentResponse */
+/** @typedef {import("./common/types.js").CommentPostResponse} CommentPostResponse */
+/** @typedef {import("./common/types.js").CommentResponseList} CommentResponseList */
+/** @typedef {import("./common/types.js").CommentRequest} CommentRequest */
 
 // #region 1. 状態・定数
 const FAVORITED_PREFIX = "favorited_theoryId_";

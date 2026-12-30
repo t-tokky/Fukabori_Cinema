@@ -1,10 +1,11 @@
 // @ts-check
 
-import { getTheoryList } from "./api.js";
-import { renderTheoryList } from "./render-theory.js";
+import { getTheoryList } from "./common/api.js";
+import { showErrorMessage } from "./common/error.js";
+import { renderTheoryList } from "./common/render-theory.js";
 
-/** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
-/** @typedef {import("./types.js").TheoryResponseList} TheoryResponseList */
+/** @typedef {import("./common/types.js").TheoryResponse} TheoryResponse */
+/** @typedef {import("./common/types.js").TheoryResponseList} TheoryResponseList */
 
 // #region 1. 状態・定数・DOM
 // 開発時の確認のため2とした(本番では10を想定)
@@ -18,6 +19,8 @@ const state = {
 };
 const theoryListElm = /** @type {HTMLUListElement} */ (document.getElementById("theory-list"));
 const template = /** @type {HTMLTemplateElement} */ (document.getElementById("theory-item-template"));
+const emptyListElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-list-error"));
+const errorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-list-error"));
 // #endregion
 
 // #region 2. init / updateView
@@ -33,16 +36,29 @@ async function init() {
     updateView();
   } catch (error) {
     console.error("考察一覧取得に失敗", error);
+    showErrorMessage(errorElm, "考察一覧取得に失敗しました。再度ページを読み込んでください。");
   }
 }
 
 function updateView() {
   const filtered = filterTheoryList(state.allTheorylist, state.spoilerFilter);
+  if (filtered.length === 0) {
+    theoryListElm.innerHTML = "";
+    emptyListElm.textContent = (state.allTheorylist.length === 0)
+        ? "まだ考察が投稿されていません。"
+        : "条件に一致する考察がありません。";
+
+    emptyListElm.hidden = false;
+    return;
+  }
+
   const sorted = sortTheoryList(filtered, state.sortBy);
   const pageItems = sliceTheoryListByPage(sorted, state.currentPage);
 
   renderTheoryList(pageItems, theoryListElm, template);
   renderPagination(sorted.length, state.currentPage);
+
+  emptyListElm.hidden = true;
 }
 // #endregion
 

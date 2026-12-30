@@ -1,10 +1,10 @@
 // @ts-check
 
-import { postTheory, searchMovies } from "./api.js";
+import { postTheory, searchMovies } from "./common/api.js";
 
-/** @typedef {import("./types.js").TheoryRequest} TheoryRequest */
-/** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
-/** @typedef {import("./types.js").MovieResponse} MovieResponse */
+/** @typedef {import("./common/types.js").TheoryRequest} TheoryRequest */
+/** @typedef {import("./common/types.js").TheoryResponse} TheoryResponse */
+/** @typedef {import("./common/types.js").MovieResponse} MovieResponse */
 
 // #region 1. 状態・定数
 const state = {

@@ -1,6 +1,8 @@
 // js/common/render-theory.js
 import { formatDateTime } from "./utility.js";
 
+/** @typedef {import("./types.js").TheoryResponse} TheoryResponse */
+
 /**
  * 考察一つのアイテムを作成
  * @param {TheoryResponse} theory

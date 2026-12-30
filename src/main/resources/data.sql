@@ -1,13 +1,14 @@
 INSERT INTO movie (title) VALUES ('アイアンマン');
 INSERT INTO movie (title) VALUES ('インターステラー');
 INSERT INTO movie (title) VALUES ('アクアマン');
+INSERT INTO movie (title) VALUES ('もののけ姫');
 
 INSERT INTO theory (
-    title, 
-    username, 
-    movie_id, 
-    content, 
-    favorite_count, 
+    title,
+    username,
+    movie_id,
+    content,
+    favorite_count,
     is_spoiler
 )
 VALUES (
@@ -20,11 +21,11 @@ VALUES (
 );
 
 INSERT INTO theory (
-    title, 
-    username, 
-    movie_id, 
-    content, 
-    favorite_count, 
+    title,
+    username,
+    movie_id,
+    content,
+    favorite_count,
     is_spoiler
 )
 VALUES (
@@ -37,11 +38,11 @@ VALUES (
 );
 
 INSERT INTO theory (
-    title, 
-    username, 
-    movie_id, 
-    content, 
-    favorite_count, 
+    title,
+    username,
+    movie_id,
+    content,
+    favorite_count,
     is_spoiler
 )
 VALUES (
@@ -54,11 +55,11 @@ VALUES (
 );
 
 INSERT INTO theory (
-    title, 
-    username, 
-    movie_id, 
-    content, 
-    favorite_count, 
+    title,
+    username,
+    movie_id,
+    content,
+    favorite_count,
     is_spoiler
 )
 VALUES (
