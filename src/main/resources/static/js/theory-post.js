@@ -1,6 +1,7 @@
 // @ts-check
 
 import { postTheory, searchMovies } from "./common/api.js";
+import { clearErrorMessage, showErrorMessage, updateErrorMessage } from "./common/error.js";
 
 /** @typedef {import("./common/types.js").TheoryRequest} TheoryRequest */
 /** @typedef {import("./common/types.js").TheoryResponse} TheoryResponse */
@@ -13,10 +14,29 @@ const state = {
   /** @type {number | null} */
   searchTimerId: null,
 };
+
+const formElm = /** @type {HTMLFormElement} */ (document.getElementById("theory-post"));
+const inputElm = /** @type {HTMLInputElement} */ (document.getElementById("movie-title"));
+
+const titleElm = /** @type {HTMLInputElement} */ (document.getElementById("theory-title"));
+const usernameElm = /** @type {HTMLInputElement} */ (document.getElementById("theory-username"));
+const contentElm = /** @type {HTMLTextAreaElement} */ (document.getElementById("theory-content"));
+const isSpoilerElm = /** @type {HTMLInputElement} */ (document.getElementById("is-spoiler"));
+const submitBtnElm = /** @type {HTMLButtonElement} */ (document.getElementById("theory-submit-button"));
+
+const movieTitleErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("movie-title-error"));
+const theoryTitleErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-title-error"));
+const usernameErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-username-error"));
+const contentErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-content-error"));
+const formErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("form-error"));
+
+const movieSuggestionsElm = /** @type {HTMLUListElement} */ (document.getElementById("movie-suggestions"));
+const movieSearchWrapperElm = /** @type {HTMLDivElement} */ (document.getElementById("movie-search-wrapper"));
+
 // #endregion
 
 // #region 2. init
-async function init() {
+function init() {
   setupTheoryForm();
   setupMovieInput();
 }
@@ -24,7 +44,6 @@ async function init() {
 
 // #region 3. フォーム入力 (theory-post)
 function setupTheoryForm() {
-  const formElm = /** @type {HTMLFormElement} */ (document.getElementById("theory-post"));
   formElm.addEventListener("submit", handleTheorySubmit);
 }
 
@@ -33,16 +52,7 @@ function setupTheoryForm() {
  */
 async function handleTheorySubmit(event) {
   event.preventDefault();
-
-  const titleElm = /** @type {HTMLInputElement} */ (document.getElementById("theory-title"));
-  const usernameElm = /** @type {HTMLInputElement} */ (document.getElementById("theory-username"));
-  const contentElm = /** @type {HTMLTextAreaElement} */ (document.getElementById("theory-content"));
-  const isSpoilerElm = /** @type {HTMLInputElement} */ (document.getElementById("is-spoiler"));
-
-  const movieTitleErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("movie-title-error"));
-  const theoryTitleErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-title-error"));
-  const usernameErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-username-error"));
-  const contentErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-content-error"));
+  clearErrorMessage(formErrorElm);
 
   const inputTheory = /** @type {TheoryRequest} */ ({
     title: titleElm.value.trim(),
@@ -53,12 +63,14 @@ async function handleTheorySubmit(event) {
   });
 
   const validatedResult = validateTheory(inputTheory);
-  movieTitleErrorElm.textContent = validatedResult.movieTitleMessage;
-  theoryTitleErrorElm.textContent = validatedResult.titleMessage;
-  usernameErrorElm.textContent = validatedResult.usernameMessage;
-  contentErrorElm.textContent = validatedResult.contentMessage;
+  updateErrorMessage(movieTitleErrorElm, validatedResult.movieTitleMessage);
+  updateErrorMessage(theoryTitleErrorElm, validatedResult.titleMessage);
+  updateErrorMessage(usernameErrorElm, validatedResult.usernameMessage);
+  updateErrorMessage(contentErrorElm, validatedResult.contentMessage);
 
   if (validatedResult.hasError) return;
+
+  submitBtnElm.disabled = true;
 
   try {
     const response = await postTheory(inputTheory);
@@ -70,6 +82,9 @@ async function handleTheorySubmit(event) {
     window.location.replace(`../post-complete.html?${params.toString()}`);
   } catch (error) {
     console.error(error);
+    showErrorMessage(formErrorElm, "投稿に失敗しました。時間をおいて再度お試しください。");
+  } finally {
+    submitBtnElm.disabled = false;
   }
 }
 
@@ -118,7 +133,6 @@ function validateTheory(input) {
 // #region 4. 映画タイトルサジェスト (movie-title)
 function setupMovieInput() {
   document.addEventListener("click", closeSuggestions);
-  const inputElm = /** @type {HTMLInputElement} */ (document.getElementById("movie-title"));
   inputElm.addEventListener("input", handleMovieTitleInput);
 }
 
@@ -146,7 +160,6 @@ function handleMovieTitleInput(event) {
  * @param {MovieResponse[]} movieList
  */
 function renderMovieSuggestions(movieList) {
-  const movieSuggestionsElm = /** @type {HTMLUListElement} */ (document.getElementById("movie-suggestions"));
   const fragment = document.createDocumentFragment();
 
   if (movieList.length === 0) {
@@ -178,14 +191,12 @@ function selectMovie(movie) {
   clearSearchTimer();
 
   state.selectedMovieId = movie.id;
-  const inputElm = /** @type {HTMLInputElement} */ (document.getElementById("movie-title"));
   inputElm.value = movie.title;
 
   clearMovieSuggestions();
 }
 
 function clearMovieSuggestions() {
-  const movieSuggestionsElm = /** @type {HTMLUListElement} */ (document.getElementById("movie-suggestions"));
   movieSuggestionsElm.replaceChildren();
 }
 
@@ -194,7 +205,7 @@ function clearMovieSuggestions() {
  */
 function closeSuggestions(event) {
   clearSearchTimer();
-  const movieSearchWrapperElm = /** @type {HTMLDivElement} */ (document.getElementById("movie-search-wrapper"));
+
   if (event.target instanceof Node && !movieSearchWrapperElm.contains(event.target)) {
     clearMovieSuggestions();
   }

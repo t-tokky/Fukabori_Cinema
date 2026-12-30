@@ -1,6 +1,7 @@
 // @ts-check
 
 import { decrementFavorite, getCommentList, getTheoryDetail, incrementFavorite, postComment } from "./common/api.js";
+import { clearErrorMessage, showErrorMessage } from "./common/error.js";
 import { formatDateTime } from "./common/utility.js";
 
 /** @typedef {import("./common/types.js").TheoryResponse} TheoryResponse */
@@ -17,36 +18,54 @@ const state = {
   isFavorited: false,
   favoriteKey: "",
 };
+
+const detailContainerElm = /** @type {HTMLDivElement} */ (document.getElementById("detail-container"));
+const theoryErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-detail-error"));
+const commentListErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-list-error"));
 // #endregion
 
 // #region 2. init
 async function init() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const theoryId = params.get("theoryId");
-    if (theoryId == null) {
-      throw new Error("パラメータが無効です");
-    }
-    state.theoryId = theoryId;
-    state.isFavorited = localStorage.getItem(FAVORITED_PREFIX + state.theoryId) !== null;
-    state.favoriteKey = FAVORITED_PREFIX + state.theoryId;
+  const params = new URLSearchParams(window.location.search);
+  const theoryId = params.get("theoryId");
 
-    const detail = await getTheoryDetail(state.theoryId);
-    renderDetail(detail);
-    updatePageTitle(detail);
-
-    const commentListResponse = await getCommentList(state.theoryId);
-    renderCommentList(commentListResponse.commentList);
-
-    setupCommentForm();
-    setupFavoButton();
-  } catch (error) {
-    console.log("initエラー", error);
+  if (!theoryId) {
+    showErrorMessage(theoryErrorElm, "考察が指定されていません。");
+    return;
   }
+
+  state.theoryId = theoryId;
+  state.favoriteKey = FAVORITED_PREFIX + state.theoryId;
+  state.isFavorited = localStorage.getItem(state.favoriteKey) !== null;
+
+  const isDetailLoaded = await loadTheoryDetail();
+  if (!isDetailLoaded) return;
+
+  setupCommentForm();
+  setupFavoButton();
+
+  await loadCommentList();
 }
 // #endregion
 
 // #region 3. 考察詳細枠 (theory-detail)
+/**
+ * @returns {Promise<boolean>}
+ */
+async function loadTheoryDetail() {
+  try {
+    const detail = await getTheoryDetail(state.theoryId);
+    renderDetail(detail);
+    updatePageTitle(detail);
+    detailContainerElm.hidden = false;
+    return true;
+  } catch (error) {
+    console.error(error);
+    showErrorMessage(theoryErrorElm, "考察の読み込みに失敗しました。時間をおいて再度お試しください。");
+    return false;
+  }
+}
+
 /**
  * 考察詳細の表示
  * @param {TheoryResponse} detail
@@ -82,6 +101,17 @@ function renderDetail(detail) {
 // #endregion
 
 // #region 4. コメント一覧枠 (comment-section)
+async function loadCommentList() {
+  clearErrorMessage(commentListErrorElm);
+  try {
+    const commentListResponse = await getCommentList(state.theoryId);
+    renderCommentList(commentListResponse.commentList);
+  } catch (error) {
+    console.error(error);
+    showErrorMessage(commentListErrorElm, "コメントの読み込みに失敗しました。時間をおいて再度お試しください。");
+  }
+}
+
 /**
  * コメント一件分のitemを作成
  * @param {CommentResponse} comment

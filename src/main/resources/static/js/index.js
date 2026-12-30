@@ -16,8 +16,8 @@ const theoryTemplateElm = /** @type {HTMLTemplateElement} */ (document.getElemen
 const movieListElm = /** @type {HTMLUListElement} */ (document.getElementById("movie-list"));
 const movieTemplateElm = /** @type {HTMLTemplateElement} */ (document.getElementById("movie-item-template"));
 
-const theoryErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-error"));
-const movieErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("movie-error"));
+const theoryErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-list-error"));
+const movieErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("movie-list-error"));
 
 
 const DISPLAY_COUNT = 3;
@@ -57,6 +57,7 @@ async function loadLatestTheoryList() {
     const theoryList = pickLatestTheory(response.theoryList);
     renderTheoryList(theoryList, theoryListElm, theoryTemplateElm);
   } catch (error) {
+    console.error(error);
     showErrorMessage(theoryErrorElm, "考察一覧の読み込みに失敗しました。時間をおいて再度お試しください。");
   }
 }
@@ -67,6 +68,7 @@ async function loadFeaturedMovieList() {
     const movieList = pickFeaturedMovies(response.movieList);
     renderMovieList(movieList, movieListElm, movieTemplateElm);
   } catch (error) {
+    console.error(error);
     showErrorMessage(movieErrorElm, "映画リストの読み込みに失敗しました。時間をおいて再度お試しください。");
   }
 }

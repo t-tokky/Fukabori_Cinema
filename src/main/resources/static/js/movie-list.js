@@ -14,7 +14,7 @@ async function init() {
     renderMovieList(response.movieList, movieListElm, template);
   } catch (error) {
     console.error(error);
-    showErrorMessage(errorElm, "映画一覧取得に失敗しました。再度ページを読み込んでください。");
+    showErrorMessage(errorElm, "映画一覧取得に失敗しました。時間をおいて再度お試しください。");
   }
 }
 

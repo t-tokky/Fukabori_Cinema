@@ -12,7 +12,7 @@ function createLink() {
     detailLinkElm.href = `/theory-detail.html?theoryId=${encodeURIComponent(theoryId)}`;
     detailLinkElm.hidden = false;
   }
-  
+
   if (movieId) {
     movieListLinkElm.href = `/movie-list.html?movieId=${encodeURIComponent(movieId)}`;
     movieListLinkElm.hidden = false;

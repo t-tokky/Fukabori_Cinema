@@ -35,8 +35,8 @@ async function init() {
     state.allTheorylist = response.theoryList;
     updateView();
   } catch (error) {
-    console.error("考察一覧取得に失敗", error);
-    showErrorMessage(errorElm, "考察一覧取得に失敗しました。再度ページを読み込んでください。");
+    console.error(error);
+    showErrorMessage(errorElm, "考察一覧取得に失敗しました。時間をおいて再度お試しください。");
   }
 }
 
