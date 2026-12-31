@@ -1,7 +1,7 @@
 // @ts-check
 
 import { decrementFavorite, getCommentList, getTheoryDetail, incrementFavorite, postComment } from "./common/api.js";
-import { clearErrorMessage, showErrorMessage } from "./common/error.js";
+import { clearErrorMessage, showErrorMessage, updateErrorMessage } from "./common/error.js";
 import { formatDateTime } from "./common/utility.js";
 
 /** @typedef {import("./common/types.js").TheoryResponse} TheoryResponse */
@@ -19,9 +19,18 @@ const state = {
   favoriteKey: "",
 };
 
+const usernameElm = /** @type {HTMLInputElement} */ (document.getElementById("comment-username-input"));
+const contentElm = /** @type {HTMLTextAreaElement} */ (document.getElementById("comment-content-input"));
+const favoriteBtnElm = /** @type {HTMLButtonElement} */ (document.getElementById("detail-favorite-button"));
+const commentFormBtnElm = /** @type {HTMLButtonElement} */ (document.getElementById("comment-form-button"));
+
+const usernameErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-username-error"));
+const contentErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-content-error"));
 const detailContainerElm = /** @type {HTMLDivElement} */ (document.getElementById("detail-container"));
 const theoryErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("theory-detail-error"));
+const favoriteErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("favorite-error"));
 const commentListErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-list-error"));
+const commentFormErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-form-error"));
 // #endregion
 
 // #region 2. init
@@ -162,13 +171,9 @@ function setupCommentForm() {
  */
 async function handleCommentSubmit(event) {
   event.preventDefault();
+  clearErrorMessage(commentFormErrorElm);
   // フォームリセットのためにオブジェクトを保持しておく(awaitの前に取得しておかないとエラーになる)
   const formElm = /** @type {HTMLFormElement} */ (event.currentTarget);
-  const usernameElm = /** @type {HTMLInputElement} */ (document.getElementById("comment-username-input"));
-  const contentElm = /** @type {HTMLTextAreaElement} */ (document.getElementById("comment-content-input"));
-
-  const usernameErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-username-error"));
-  const contentErrorElm = /** @type {HTMLParagraphElement} */ (document.getElementById("comment-content-error"));
 
   const inputComment = /** @type {CommentRequest} */ ({
     theoryId: Number(state.theoryId),
@@ -177,10 +182,12 @@ async function handleCommentSubmit(event) {
   });
 
   const validatedResult = validateComment(inputComment);
-  usernameErrorElm.textContent = validatedResult.usernameMessage;
-  contentErrorElm.textContent = validatedResult.contentMessage;
+  updateErrorMessage(usernameErrorElm, validatedResult.usernameMessage);
+  updateErrorMessage(contentErrorElm, validatedResult.contentMessage);
 
   if (validatedResult.hasError) return;
+
+  commentFormBtnElm.disabled = true;
 
   try {
     const postedComment = await postComment(inputComment.theoryId, inputComment);
@@ -189,6 +196,9 @@ async function handleCommentSubmit(event) {
     formElm.reset();
   } catch (error) {
     console.error(error);
+    showErrorMessage(commentFormErrorElm, "コメントの投稿に失敗しました。時間をおいて再度お試しください。");
+  } finally {
+    commentFormBtnElm.disabled = false;
   }
 }
 
@@ -234,23 +244,31 @@ function appendComment(postedComment) {
 
 // #region 6. いいねぇ機能
 function setupFavoButton() {
-  const favoButtonElm = /** @type {HTMLButtonElement} */ (document.getElementById("detail-favorite-button"));
-  favoButtonElm.addEventListener("click", handleFavoClick);
+  favoriteBtnElm.addEventListener("click", handleFavoClick);
 }
 
 async function handleFavoClick() {
   let favoriteCount;
+  clearErrorMessage(favoriteErrorElm);
+  favoriteBtnElm.disabled = true;
 
-  if (state.isFavorited) {
-    favoriteCount = await decrementFavorite(Number(state.theoryId));
-    localStorage.removeItem(state.favoriteKey);
-  } else {
-    favoriteCount = await incrementFavorite(Number(state.theoryId));
-    localStorage.setItem(state.favoriteKey, "true");
+  try {
+    if (state.isFavorited) {
+      favoriteCount = await decrementFavorite(Number(state.theoryId));
+      localStorage.removeItem(state.favoriteKey);
+    } else {
+      favoriteCount = await incrementFavorite(Number(state.theoryId));
+      localStorage.setItem(state.favoriteKey, "true");
+    }
+    state.isFavorited = !state.isFavorited;
+
+    renderFavorite(favoriteCount);
+  } catch (error) {
+    console.error(error);
+    showErrorMessage(favoriteErrorElm, "いいねぇに失敗しました。時間をおいて再度お試しください。");
+  } finally {
+    favoriteBtnElm.disabled = false;
   }
-  state.isFavorited = !state.isFavorited;
-
-  renderFavorite(favoriteCount);
 }
 
 /**

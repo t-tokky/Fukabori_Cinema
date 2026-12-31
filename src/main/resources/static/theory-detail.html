@@ -24,6 +24,7 @@
           <button type="button" id="detail-favorite-button">
             <span id="detail-favorite-count" class="detail-favorite-count"></span>
           </button>
+          <p id="favorite-error" hidden></p>
           <span id="detail-comment-count" class="detail-comment-count"></span>
         </article>
 
@@ -38,13 +39,14 @@
           <form id="comment-form" class="comment-form">
             <label for="comment-username-input">ユーザー名：</label>
             <input type="text" id="comment-username-input" placeholder="名前を入力" />
-            <p id="comment-username-error"></p>
+            <p id="comment-username-error" hidden></p>
 
             <label for="comment-content-input">コメント</label>
             <textarea name="comment-content-input" id="comment-content-input" rows="4"></textarea>
-            <p id="comment-content-error"></p>
+            <p id="comment-content-error" hidden></p>
 
-            <button type="submit" class="">コメントを投稿</button>
+            <button type="submit" id="comment-form-button" class="">コメントを投稿</button>
+            <p id="comment-form-error" hidden></p>
           </form>
         </section>
       </div>
